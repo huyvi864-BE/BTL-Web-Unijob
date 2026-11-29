@@ -10,13 +10,13 @@ const JOB_TYPE_STYLES = {
 };
 
 const EmployerJobDashboard = () => {
-  const { jobs, isLoading, error, fetchJobs, deleteJob } = useJobStore();
+  const { myJobs, isLoading, error, fetchMyJobs, deleteJob } = useJobStore();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingJob, setEditingJob] = useState(null);
 
   useEffect(() => {
-    fetchJobs();
-  }, [fetchJobs]);
+    fetchMyJobs();
+  }, [fetchMyJobs]);
 
   const handleOpenCreateModal = () => {
     setEditingJob(null);
@@ -34,9 +34,7 @@ const EmployerJobDashboard = () => {
   };
 
   const handleDeleteJob = async (job) => {
-    const isConfirmed = window.confirm(
-      `Chắc xóa tin"${job.title}" chứ?`
-    );
+    const isConfirmed = window.confirm(`Chắc xóa tin "${job.title}" chứ?`);
     if (!isConfirmed) return;
 
     const result = await deleteJob(job._id);
@@ -44,8 +42,9 @@ const EmployerJobDashboard = () => {
       alert(result.message);
     }
   };
-  const activeCount = jobs.filter((job) => job.status !== 'closed').length;
-  const closedCount = jobs.filter((job) => job.status === 'closed').length;
+
+  const activeCount = myJobs.filter((job) => job.status !== 'closed').length;
+  const closedCount = myJobs.filter((job) => job.status === 'closed').length;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -66,10 +65,11 @@ const EmployerJobDashboard = () => {
           + Đăng tin tuyển dụng
         </button>
       </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
           <span className="text-xs font-medium text-gray-500">Tổng số tin đã đăng</span>
-          <p className="text-2xl font-bold text-gray-900 mt-1">{jobs.length}</p>
+          <p className="text-2xl font-bold text-gray-900 mt-1">{myJobs.length}</p>
         </div>
         <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
           <span className="text-xs font-medium text-gray-500">Đang mở tuyển</span>
@@ -80,17 +80,19 @@ const EmployerJobDashboard = () => {
           <p className="text-2xl font-bold text-gray-500 mt-1">{closedCount}</p>
         </div>
       </div>
+
       {error && (
         <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
           {error}
         </div>
       )}
+
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-        {isLoading && jobs.length === 0 ? (
+        {isLoading && myJobs.length === 0 ? (
           <div className="p-8 text-center text-sm text-gray-500">
             Đang tải danh sách tin tuyển dụng...
           </div>
-        ) : jobs.length === 0 ? (
+        ) : myJobs.length === 0 ? (
           <div className="p-12 text-center">
             <p className="text-base font-semibold text-gray-800 mb-1">
               Chưa có tin tuyển dụng nào
@@ -119,7 +121,7 @@ const EmployerJobDashboard = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 text-sm">
-                {jobs.map((job) => {
+                {myJobs.map((job) => {
                   const badgeStyle =
                     JOB_TYPE_STYLES[job.jobType] ||
                     'bg-gray-100 text-gray-700 border-gray-200';
@@ -200,6 +202,7 @@ const EmployerJobDashboard = () => {
           </div>
         )}
       </div>
+
       <JobFormModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
@@ -208,4 +211,5 @@ const EmployerJobDashboard = () => {
     </div>
   );
 };
+
 export default EmployerJobDashboard;

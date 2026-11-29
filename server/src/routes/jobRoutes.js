@@ -8,14 +8,15 @@ import {
   deleteJob,
 } from '../controllers/jobController.js';
 import { validateJobInput } from '../validators/jobValidator.js';
+import { requireAuth, authorizeRoles } from '../middlewares/authMiddleware.js';
 
 const router = express.Router();
 
 router.get('/', getAllJobs);
-router.get('/employer/me', getMyJobs);
+router.get('/employer/me', requireAuth, authorizeRoles('employer'), getMyJobs);
 router.get('/:id', getJobById);
-router.post('/', validateJobInput, createJob);
-router.put('/:id', validateJobInput, updateJob);
-router.delete('/:id', deleteJob);
+router.post('/', requireAuth, authorizeRoles('employer'), validateJobInput, createJob);
+router.put('/:id', requireAuth, authorizeRoles('employer'), validateJobInput, updateJob);
+router.delete('/:id', requireAuth, authorizeRoles('employer'), deleteJob);
 
 export default router;

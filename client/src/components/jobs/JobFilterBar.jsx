@@ -1,12 +1,11 @@
 import useJobStore from '../../store/jobStore';
 
 const CATEGORIES = [
-  'Công nghệ thông tin',
+  'IT & Phần mềm',
   'Marketing & Truyền thông',
-  'Kinh doanh & Bán hàng',
-  'Giáo dục & Đào tạo',
-  'Thiết kế & Sáng tạo',
-  'Dịch vụ & F&B',
+  'F&B & Dịch vụ',
+  'Gia sư & Đào tạo',
+  'Bán hàng & CSKH',
   'Khác',
 ];
 
@@ -71,6 +70,7 @@ const JobFilterBar = () => {
             </option>
           ))}
         </select>
+
         <select
           value={filters.jobType}
           onChange={(e) => handleSelectChange('jobType', e.target.value)}
@@ -83,6 +83,7 @@ const JobFilterBar = () => {
             </option>
           ))}
         </select>
+
         <input
           type="text"
           value={filters.location}
