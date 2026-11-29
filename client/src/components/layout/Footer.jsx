@@ -1,9 +1,12 @@
+import { GraduationCap } from 'lucide-react';
+import { shell } from './layout.styles.js';
+
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white p-4 text-center">
-      <p className="text-sm text-slate-600">
-        UniJob · Việc làm và thực tập cho sinh viên
-      </p>
+    <footer className={shell.footer} aria-label="Chân trang UniJob">
+      <span>UniJob</span>
+      <span>Từ giảng đường đến công việc đầu tiên.</span>
+      <GraduationCap size={17} aria-hidden="true" />
     </footer>
   );
 }

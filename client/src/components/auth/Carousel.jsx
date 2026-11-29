@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import styles from './AuthCarousel.module.css';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { carousel as carouselClasses } from "./styles.js";
 
 const AUTOPLAY_MS = 3000;
 const TRANSITION_MS = 600;
 
-export default function AuthCarousel({ slides }) {
+export default function Carousel({ slides }) {
   // bản sao ảnh trượt một cách mượt mà
   const count = slides.length;
   const items = [slides[count - 1], ...slides, slides[0]];
@@ -16,12 +16,15 @@ export default function AuthCarousel({ slides }) {
   const gesture = useRef(null);
   const activeSlide = (position - 1 + count) % count;
 
-  const moveTo = useCallback((nextPosition) => {
-    if (isMoving || nextPosition === position) return;
-    setInstant(false);
-    setIsMoving(true);
-    setPosition(nextPosition);
-  }, [isMoving, position]);
+  const moveTo = useCallback(
+    (nextPosition) => {
+      if (isMoving || nextPosition === position) return;
+      setInstant(false);
+      setIsMoving(true);
+      setPosition(nextPosition);
+    },
+    [isMoving, position],
+  );
 
   const settle = useCallback(() => {
     setIsMoving(false);
@@ -80,7 +83,7 @@ export default function AuthCarousel({ slides }) {
       start.horizontal = true;
     }
     if (start.horizontal) {
-      const limit = event.currentTarget.clientWidth * .85;
+      const limit = event.currentTarget.clientWidth * 0.85;
       setDragOffset(Math.max(-limit, Math.min(limit, dx)));
     }
   }
@@ -96,21 +99,25 @@ export default function AuthCarousel({ slides }) {
     setDragOffset(0);
     if (cancelled || !start.horizontal) return;
     const dx = event.clientX - start.x;
-    const threshold = Math.min(80, event.currentTarget.clientWidth * .16);
+    const threshold = Math.min(80, event.currentTarget.clientWidth * 0.16);
     if (Math.abs(dx) >= threshold) moveTo(position + (dx < 0 ? 1 : -1));
   }
 
   function keyDown(event) {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
-      moveTo(position + (event.key === 'ArrowRight' ? 1 : -1));
+      moveTo(position + (event.key === "ArrowRight" ? 1 : -1));
     }
   }
 
   return (
-    <section className={styles.carousel} aria-label="Khám phá UniJob" aria-roledescription="trình chiếu">
+    <section
+      className={carouselClasses.carousel}
+      aria-label="Khám phá UniJob"
+      aria-roledescription="trình chiếu"
+    >
       <div
-        className={styles.viewport}
+        className={carouselClasses.viewport}
         tabIndex={0}
         role="group"
         aria-label="Kéo, vuốt hoặc dùng phím mũi tên để chuyển ảnh"
@@ -123,38 +130,54 @@ export default function AuthCarousel({ slides }) {
         onLostPointerCapture={(event) => endDrag(event, true)}
       >
         <div
-          className={styles.track}
+          className={carouselClasses.track}
           data-instant={instant || isDragging}
           style={{
             transform: `translate3d(calc(${-position * 100}% + ${dragOffset}px), 0, 0)`,
-            '--slide-duration': `${TRANSITION_MS}ms`,
+            "--slide-duration": `${TRANSITION_MS}ms`,
           }}
           onTransitionEnd={(event) => {
-            if (event.target === event.currentTarget && event.propertyName === 'transform') settle();
+            if (
+              event.target === event.currentTarget &&
+              event.propertyName === "transform"
+            )
+              settle();
           }}
         >
           {items.map((slide, index) => (
             <div
               key={`${slide.image}-${index}`}
-              className={styles.slide}
-              aria-hidden={index === 0 || index === count + 1 || index - 1 !== activeSlide}
+              className={carouselClasses.slide}
+              aria-hidden={
+                index === 0 || index === count + 1 || index - 1 !== activeSlide
+              }
             >
-              <img src={slide.image} alt={slide.description} width="687" height="1024" draggable={false} />
+              <img
+                src={slide.image}
+                alt={slide.description}
+                width="687"
+                height="1024"
+                draggable={false}
+              />
             </div>
           ))}
         </div>
       </div>
-      <div className={styles.dots} role="group" aria-label="Chọn ảnh giới thiệu">
+      <div
+        className={carouselClasses.dots}
+        role="group"
+        aria-label="Chọn ảnh giới thiệu"
+      >
         {slides.map((slide, index) => (
           <button
             key={slide.image}
             type="button"
-            className={styles.dotButton}
+            className={carouselClasses.dotButton}
             aria-label={`Xem ảnh ${index + 1}. ${slide.description}`}
-            aria-current={index === activeSlide ? 'true' : undefined}
+            aria-current={index === activeSlide ? "true" : undefined}
             onClick={() => moveTo(index + 1)}
           >
-            <span className={styles.dot} />
+            <span className={carouselClasses.dot} />
           </button>
         ))}
       </div>

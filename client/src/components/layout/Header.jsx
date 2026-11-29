@@ -1,56 +1,71 @@
-import { Link, useNavigate } from 'react-router';
-import { useAuth } from '../../context/useAuth.js';
+import { Link, matchPath, useLocation } from "react-router";
+import { Menu } from "lucide-react";
+import { useAuth } from "../../context/useAuth.js";
+import Breadcrumb from "./Breadcrumb.jsx";
+import { shell } from "./layout.styles.js";
 
-export default function Header() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+const home = { to: "/", label: "Trang chủ" };
+const pages = [
+  { path: "/jobs/:id", items: [home, { label: "Chi tiết việc làm" }] },
+  { path: "/student/profile", items: [home, { label: "Hồ sơ sinh viên" }] },
+  { path: "/student/applications", items: [home, { label: "Đơn ứng tuyển" }] },
+  { path: "/employer/profile", items: [home, { label: "Hồ sơ doanh nghiệp" }] },
+  {
+    path: "/employer/jobs",
+    items: [home, { label: "Quản lý tin tuyển dụng" }],
+  },
+  {
+    path: "/employer/jobs/:jobId/applicants",
+    items: [
+      home,
+      { to: "/employer/jobs", label: "Quản lý tin tuyển dụng" },
+      { label: "Duyệt ứng viên" },
+    ],
+  },
+];
 
-  function signOut() {
-    logout();
-    navigate('/login', { replace: true });
-  }
+export default function Header({ mobileOpen, onOpenNavigation }) {
+  const { pathname } = useLocation();
+  const { user } = useAuth();
+  const items =
+    pathname === "/"
+      ? [{ label: "Trang chủ" }]
+      : pages.find((page) =>
+          matchPath({ path: page.path, end: true }, pathname),
+        )?.items || [home, { label: "Không tìm thấy trang" }];
 
   return (
-    <header className="border-b bg-white">
-      <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 p-4">
-        <Link to="/" className="text-xl font-bold text-blue-800">
-          UniJob
-        </Link>
-
-        {!user && (
-          <>
-            <Link to="/login">Đăng nhập</Link>
-            <Link to="/register">Đăng ký</Link>
-          </>
-        )}
-
-        {user?.role === 'student' && (
-          <>
-            <Link to="/student/profile">Hồ sơ</Link>
-            <Link to="/student/applications">Đơn ứng tuyển</Link>
-          </>
-        )}
-
-        {user?.role === 'employer' && (
-          <>
-            <Link to="/employer/profile">Doanh nghiệp</Link>
-            <Link to="/employer/jobs">Quản lý tin</Link>
-          </>
-        )}
-
-        {user && (
-          <>
-            <span className="break-words">{user.name}</span>
-            <button
-              type="button"
-              onClick={signOut}
-              className="text-blue-700 underline"
-            >
-              Đăng xuất
-            </button>
-          </>
-        )}
-      </nav>
+    <header className={shell.pageNavigation} aria-label="Điều hướng trang">
+      <button
+        type="button"
+        className={shell.mobileMenu}
+        aria-label="Mở menu"
+        aria-expanded={mobileOpen}
+        aria-controls="app-navigation"
+        onClick={onOpenNavigation}
+      >
+        <Menu size={22} aria-hidden="true" />
+      </button>
+      <Breadcrumb items={items} />
+      {!user && (
+        <nav
+          aria-label="Tài khoản"
+          className="ml-auto flex shrink-0 items-center gap-2 text-xs sm:gap-3 sm:text-sm"
+        >
+          <Link
+            to="/login"
+            className="rounded-full px-3 py-2 font-medium text-[#108a00] hover:bg-green-50"
+          >
+            Đăng nhập
+          </Link>
+          <Link
+            to="/register"
+            className="rounded-full bg-[#108a00] px-3 py-2 font-semibold text-white hover:bg-[#087300] sm:px-4"
+          >
+            Đăng ký
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -6,27 +6,25 @@ import {
   EyeOff,
   LockKeyhole,
   Mail,
-} from 'lucide-react';
-import { useForm } from 'react-hook-form';
-import { Link, Navigate } from 'react-router';
+} from "lucide-react";
+import { useForm } from "react-hook-form";
+import { Link, Navigate } from "react-router";
 
-import SocialAuthButtons from '../../components/auth/SocialAuthButtons.jsx';
-import AuthLayout from '../../components/auth/AuthLayout.jsx';
-import illustration from '../../assets/unijob-login.webp';
-import { useAuth } from '../../context/useAuth.js';
-import styles from './LoginPage.module.css';
+import SocialButtons from "../../components/auth/SocialButtons.jsx";
+import AuthLayout from "../../components/auth/AuthLayout.jsx";
+import illustration from "../../assets/unijob-login.webp";
+import { useAuth } from "../../context/useAuth.js";
+import { login as loginClasses } from "../../components/auth/styles.js";
 
 function destination(role) {
-  return role === 'employer'
-    ? '/employer/jobs'
-    : '/student/profile';
+  return role === "employer" ? "/employer/jobs" : "/student/profile";
 }
 
 export default function LoginPage() {
   const { user, login } = useAuth();
 
   const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   const {
     register,
@@ -35,7 +33,7 @@ export default function LoginPage() {
   } = useForm();
 
   async function submit({ email, password }) {
-    setMessage('');
+    setMessage("");
 
     try {
       await login({
@@ -43,11 +41,11 @@ export default function LoginPage() {
         password,
       });
     } catch (error) {
-      if (error.code === 'ERR_CANCELED') return;
+      if (error.code === "ERR_CANCELED") return;
 
       setMessage(
-        error.response?.data?.error?.message
-        || 'Không thể đăng nhập. Hãy thử lại.',
+        error.response?.data?.error?.message ||
+          "Không thể đăng nhập. Hãy thử lại.",
       );
     }
   }
@@ -58,55 +56,54 @@ export default function LoginPage() {
 
   return (
     <AuthLayout
-      visual={(
-        <div className={styles.feature}>
+      visual={
+        <div className={loginClasses.feature}>
           <img
-            className={styles.illustration}
+            className={loginClasses.illustration}
             src={illustration}
             alt=""
             width="1024"
             height="1024"
           />
-          <div className={styles.featureCopy}>
+          <div className={loginClasses.featureCopy}>
             <div>
               <h2>Từ giảng đường đến công việc đầu tiên.</h2>
-              <p>Tìm cơ hội thực tập và việc làm bán thời gian phù hợp với bạn.</p>
+              <p>
+                Tìm cơ hội thực tập và việc làm bán thời gian phù hợp với bạn.
+              </p>
             </div>
-            <span className={styles.featureArrow} aria-hidden="true">
+            <span className={loginClasses.featureArrow} aria-hidden="true">
               <ArrowDownRight size={23} />
             </span>
           </div>
         </div>
-      )}
+      }
     >
-      <h1 id="login-title" className={styles.title}>
+      <h1 id="login-title" className={loginClasses.title}>
         Chào mừng
         <br />
         bạn trở lại!
       </h1>
 
-      <p className={styles.intro}>
-        Đăng nhập để tìm việc làm, khám phá kỳ thực tập
-        và theo dõi hồ sơ ứng tuyển.
+      <p className={loginClasses.intro}>
+        Đăng nhập để tìm việc làm, khám phá kỳ thực tập và theo dõi hồ sơ ứng
+        tuyển.
       </p>
 
       <form
-        className={styles.form}
+        className={loginClasses.form}
         noValidate
         onSubmit={handleSubmit(submit)}
       >
         <div>
-          <label
-            className={styles.label}
-            htmlFor="login-email"
-          >
+          <label className={loginClasses.label} htmlFor="login-email">
             Email
           </label>
 
-          <div className={styles.field}>
+          <div className={loginClasses.field}>
             <Mail
               size={19}
-              className={styles.fieldIcon}
+              className={loginClasses.fieldIcon}
               aria-hidden="true"
             />
 
@@ -116,68 +113,55 @@ export default function LoginPage() {
               autoComplete="email"
               placeholder="ban@example.com"
               aria-invalid={Boolean(errors.email)}
-              aria-describedby={
-                errors.email ? 'login-email-error' : undefined
-              }
-              {...register('email', {
-                required: 'Hãy nhập email.',
-                validate: (value) => (
-                  /^(\S+)@(\S+)\.(\S+)$/.test(value.trim())
-                  || 'Hãy nhập email hợp lệ.'
-                ),
+              aria-describedby={errors.email ? "login-email-error" : undefined}
+              {...register("email", {
+                required: "Hãy nhập email.",
+                validate: (value) =>
+                  /^(\S+)@(\S+)\.(\S+)$/.test(value.trim()) ||
+                  "Hãy nhập email hợp lệ.",
               })}
             />
           </div>
 
           {errors.email && (
-            <p
-              className={styles.error}
-              id="login-email-error"
-            >
+            <p className={loginClasses.error} id="login-email-error">
               {errors.email.message}
             </p>
           )}
         </div>
 
         <div>
-          <label
-            className={styles.label}
-            htmlFor="login-password"
-          >
+          <label className={loginClasses.label} htmlFor="login-password">
             Mật khẩu
           </label>
 
-          <div className={styles.field}>
+          <div className={loginClasses.field}>
             <LockKeyhole
               size={19}
-              className={styles.fieldIcon}
+              className={loginClasses.fieldIcon}
               aria-hidden="true"
             />
 
             <input
               id="login-password"
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               autoComplete="current-password"
               placeholder="Nhập mật khẩu"
               aria-invalid={Boolean(errors.password)}
               aria-describedby={
-                errors.password
-                  ? 'login-password-error'
-                  : undefined
+                errors.password ? "login-password-error" : undefined
               }
-              {...register('password', {
-                required: 'Hãy nhập mật khẩu.',
+              {...register("password", {
+                required: "Hãy nhập mật khẩu.",
               })}
             />
 
             <button
-              className={styles.eye}
+              className={loginClasses.eye}
               type="button"
               onClick={() => setShowPassword((value) => !value)}
               aria-controls="login-password"
-              aria-label={
-                showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'
-              }
+              aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
             >
               {showPassword ? (
                 <EyeOff size={19} aria-hidden="true" />
@@ -188,36 +172,32 @@ export default function LoginPage() {
           </div>
 
           {errors.password && (
-            <p
-              className={styles.error}
-              id="login-password-error"
-            >
+            <p className={loginClasses.error} id="login-password-error">
               {errors.password.message}
             </p>
           )}
         </div>
 
         {message && (
-          <p className={styles.error} role="alert">
+          <p className={loginClasses.error} role="alert">
             {message}
           </p>
         )}
 
         <button
-          className={styles.submit}
+          className={loginClasses.submit}
           type="submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? 'Đang đăng nhập…' : 'Đăng nhập'}
+          {isSubmitting ? "Đang đăng nhập…" : "Đăng nhập"}
           <ArrowRight size={19} aria-hidden="true" />
         </button>
       </form>
 
-      <SocialAuthButtons mode="login" />
+      <SocialButtons mode="login" />
 
-      <p className={styles.register}>
-        Chưa có tài khoản?{' '}
-        <Link to="/register">Đăng ký ngay</Link>
+      <p className={loginClasses.register}>
+        Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link>
       </p>
     </AuthLayout>
   );
