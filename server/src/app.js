@@ -10,8 +10,8 @@ import applicationRoutes from "./routes/applicationRoutes.js";
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
-// Only the cropped-avatar endpoint accepts the larger, bounded image payload.
 app.use("/api/users/me/avatar", express.json({ limit: "280kb" }));
+app.use("/api/users/me/student-profile", express.json({ limit: "256kb" }));
 app.use(express.json({ limit: "32kb" }));
 
 app.get("/api/health", (_req, res) => {

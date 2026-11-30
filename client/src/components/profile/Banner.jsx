@@ -1,4 +1,3 @@
-// Lucian UX/UI Prompt #256 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#256
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import {
@@ -11,8 +10,9 @@ import {
   Users,
 } from "lucide-react";
 import { banner as bannerClasses } from "./styles.js";
+import Logo from "../common/Logo.jsx";
 
-export default function OpportunityBanner({ role }) {
+export default function ProfileBanner({ role }) {
   const student = role === "student";
   const [progress, setProgress] = useState(0);
   const [opened, setOpened] = useState(false);
@@ -126,7 +126,7 @@ export default function OpportunityBanner({ role }) {
       <div className={bannerClasses.loader} aria-hidden="true">
         <div className={bannerClasses.halfTop} />
         <div className={bannerClasses.halfBottom} />
-        <span className={bannerClasses.loadingBrand}>UniJob</span>
+        <span className={bannerClasses.loadingBrand}><Logo decorative className="h-6 [&_.brand-wordmark]:invert" /></span>
         <div className={bannerClasses.counter}>
           <small>Đang mở thêm cơ hội</small>
           <div>

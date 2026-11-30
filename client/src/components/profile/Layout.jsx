@@ -30,9 +30,9 @@ import {
 import { PROFILE_CONFIG } from "../../constants/profile.js";
 import { websiteLabel } from "../../utils/profile.js";
 import Avatar from "../common/Avatar.jsx";
-import OpportunityBanner from "./OpportunityBanner.jsx";
-import { layout as styles } from "./styles.js";
-import { ui } from "./ui.js";
+import ProfileBanner from "./Banner.jsx";
+import StudentSections from "./StudentSections.jsx";
+import { layout as styles, ui } from "./styles.js";
 
 function EditButton({ label, onClick, disabled }) {
   return (
@@ -64,6 +64,7 @@ function ProfileCompletion({ role, profile, user, onEdit, onEditAccount }) {
             field: "skills",
           },
           { label: "Giới thiệu bản thân", filled: profile?.bio, field: "bio" },
+          { label: "Ngôn ngữ", filled: profile?.languages?.length, field: "languages" },
           {
             label: "Portfolio / dự án",
             filled: profile?.portfolioUrl,
@@ -199,66 +200,29 @@ function PortfolioCard({ role, url, name }) {
   );
 }
 
-function ProfileGuide({ isStudent, onEdit }) {
+function EmployerGuide({ onEdit }) {
   return (
     <section className={styles.contentSection}>
       <div className={styles.sectionHeading}>
-        <h2>
-          <Target size={21} aria-hidden="true" />
-          {isStudent
-            ? "Sẵn sàng cho cơ hội đầu tiên"
-            : "Kết nối với ứng viên phù hợp"}
-        </h2>
+        <h2><Target size={21} aria-hidden="true" />Kết nối với ứng viên phù hợp</h2>
         <span className={styles.guideLabel}>CÙNG UNIJOB</span>
       </div>
-      <p className={styles.guideIntro}>
-        {isStudent
-          ? "Một vài bước nhỏ giúp nhà tuyển dụng hiểu rõ hơn về bạn."
-          : "Thông tin rõ ràng là bước đầu để xây dựng niềm tin với ứng viên."}
-      </p>
+      <p className={styles.guideIntro}>Thông tin rõ ràng là bước đầu để xây dựng niềm tin với ứng viên.</p>
       <div className={styles.guideGrid}>
-        <button
-          type="button"
-          onClick={() => onEdit(isStudent ? "skills" : "description")}
-        >
-          <span>
-            <Lightbulb size={21} strokeWidth={1.5} />
-          </span>
-          <strong>
-            {isStudent ? "Thể hiện thế mạnh" : "Kể câu chuyện của bạn"}
-          </strong>
-          <small>
-            {isStudent
-              ? "Bổ sung kỹ năng bạn đã thực hành."
-              : "Giới thiệu văn hóa và môi trường làm việc."}
-          </small>
+        <button type="button" onClick={() => onEdit("description")}>
+          <span><Lightbulb size={21} strokeWidth={1.5} /></span>
+          <strong>Kể câu chuyện của bạn</strong>
+          <small>Giới thiệu văn hóa và môi trường làm việc.</small>
         </button>
-        <button
-          type="button"
-          onClick={() => onEdit(isStudent ? "portfolioUrl" : "website")}
-        >
-          <span>
-            <BookOpen size={21} strokeWidth={1.5} />
-          </span>
-          <strong>
-            {isStudent ? "Chia sẻ điều đã làm" : "Mở thêm kết nối"}
-          </strong>
-          <small>
-            {isStudent
-              ? "Thêm dự án học tập hoặc portfolio."
-              : "Bổ sung website chính thức của doanh nghiệp."}
-          </small>
+        <button type="button" onClick={() => onEdit("website")}>
+          <span><BookOpen size={21} strokeWidth={1.5} /></span>
+          <strong>Mở thêm kết nối</strong>
+          <small>Bổ sung website chính thức của doanh nghiệp.</small>
         </button>
-        <Link to={isStudent ? "/" : "/employer/jobs"}>
-          <span>
-            <BriefcaseBusiness size={21} strokeWidth={1.5} />
-          </span>
-          <strong>{isStudent ? "Tìm một khởi đầu" : "Tìm đồng đội mới"}</strong>
-          <small>
-            {isStudent
-              ? "Khám phá việc làm và kỳ thực tập."
-              : "Quản lý các cơ hội tuyển dụng của bạn."}
-          </small>
+        <Link to="/employer/jobs">
+          <span><BriefcaseBusiness size={21} strokeWidth={1.5} /></span>
+          <strong>Tìm đồng đội mới</strong>
+          <small>Quản lý các cơ hội tuyển dụng của bạn.</small>
         </Link>
       </div>
     </section>
@@ -277,6 +241,7 @@ export default function ProfileLayout({
   onAvatar,
   onPreview,
   onDelete,
+  onDeleteRecord,
 }) {
   const config = PROFILE_CONFIG[role];
   const isStudent = role === "student";
@@ -339,7 +304,7 @@ export default function ProfileLayout({
                 to={isStudent ? "/student/applications" : "/employer/jobs"}
               >
                 <BriefcaseBusiness size={15} aria-hidden="true" />
-                {isStudent ? "Đơn ứng tuyển của tôi" : "Quản lý tin tuyển dụng"}
+                {isStudent ? "Việc làm đã ứng tuyển" : "Quản lý tin tuyển dụng"}
                 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             </div>
@@ -514,7 +479,7 @@ export default function ProfileLayout({
                             : "Câu chuyện của chúng tôi"}
                         </p>
                         <h2>
-                          <FileText size={21} aria-hidden="true" />
+                          {!isStudent && <FileText size={21} aria-hidden="true" />}
                           {isStudent
                             ? profile?.major || "Giới thiệu bản thân"
                             : "Về doanh nghiệp"}
@@ -551,11 +516,7 @@ export default function ProfileLayout({
                   <section className={styles.contentSection}>
                     <div className={styles.sectionHeading}>
                       <h2>
-                        {isStudent ? (
-                          <Code2 size={21} aria-hidden="true" />
-                        ) : (
-                          <Building2 size={21} aria-hidden="true" />
-                        )}
+                        {!isStudent && <Building2 size={21} aria-hidden="true" />}
                         {isStudent ? "Kỹ năng" : "Lĩnh vực hoạt động"}
                       </h2>
                       <EditButton
@@ -602,7 +563,7 @@ export default function ProfileLayout({
                   <section className={styles.contentSection}>
                     <div className={styles.sectionHeading}>
                       <h2>
-                        <Globe size={21} aria-hidden="true" />
+                        {!isStudent && <Globe size={21} aria-hidden="true" />}
                         {isStudent
                           ? "Portfolio & dự án"
                           : "Website doanh nghiệp"}
@@ -638,7 +599,7 @@ export default function ProfileLayout({
                       />
                     )}
                   </section>
-                  <ProfileGuide isStudent={isStudent} onEdit={openEditor} />
+                  {isStudent ? <StudentSections profile={profile} onEdit={openEditor} onDeleteRecord={onDeleteRecord} /> : <EmployerGuide onEdit={openEditor} />}
                   <footer className={styles.profileFooter}>
                     <p>
                       {profile
@@ -658,7 +619,7 @@ export default function ProfileLayout({
           </div>
         </article>
         <aside className={styles.rightRail} aria-label="Gợi ý dành cho bạn">
-          <OpportunityBanner role={role} />
+          <ProfileBanner role={role} />
           <section className={styles.tipCard}>
             <span className={styles.tipIcon}>
               <Lightbulb size={21} strokeWidth={1.5} aria-hidden="true" />

@@ -5,7 +5,7 @@ import { LoaderCircle, Save } from "lucide-react";
 import { useAuth } from "../../../context/useAuth.js";
 import { errorMessage } from "../../../utils/profile.js";
 import EditDialog from "../EditDialog.jsx";
-import { ui } from "../ui.js";
+import { ui } from "../styles.js";
 
 export default function AccountForm({ user, onClose }) {
   const { updateAccount } = useAuth();
@@ -88,7 +88,6 @@ export default function AccountForm({ user, onClose }) {
           <div className={ui.readOnlyField}>
             <span>Email đăng nhập</span>
             <p>{user.email}</p>
-            <small>Email được giữ nguyên khi chỉnh sửa hồ sơ.</small>
           </div>
           <FormError message={error} />
         </div>

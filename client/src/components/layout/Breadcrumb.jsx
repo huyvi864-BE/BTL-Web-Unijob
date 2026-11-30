@@ -1,8 +1,7 @@
-// Lucian UX/UI Prompt #415 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#415
 import { useRef, useState } from "react";
 import { Link } from "react-router";
-import { ChevronRight, House, MoreHorizontal } from "lucide-react";
-import { breadcrumb as breadcrumbClasses } from "./layout.styles.js";
+import { ChevronRight, Search, MoreHorizontal } from "lucide-react";
+import { breadcrumb as breadcrumbClasses } from "./styles.js";
 
 export default function Breadcrumb({ items }) {
   const [expanded, setExpanded] = useState(false);
@@ -82,7 +81,7 @@ export default function Breadcrumb({ items }) {
                         aria-label={index === 0 ? item.label : undefined}
                       >
                         {index === 0 && (
-                          <House
+                          <Search
                             size={16}
                             strokeWidth={1.65}
                             aria-hidden="true"

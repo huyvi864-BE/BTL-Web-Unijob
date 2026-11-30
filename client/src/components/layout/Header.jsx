@@ -2,13 +2,13 @@ import { Link, matchPath, useLocation } from "react-router";
 import { Menu } from "lucide-react";
 import { useAuth } from "../../context/useAuth.js";
 import Breadcrumb from "./Breadcrumb.jsx";
-import { shell } from "./layout.styles.js";
+import { shell } from "./styles.js";
 
-const home = { to: "/", label: "Trang chủ" };
+const home = { to: "/", label: "Tìm việc làm" };
 const pages = [
   { path: "/jobs/:id", items: [home, { label: "Chi tiết việc làm" }] },
   { path: "/student/profile", items: [home, { label: "Hồ sơ sinh viên" }] },
-  { path: "/student/applications", items: [home, { label: "Đơn ứng tuyển" }] },
+  { path: "/student/applications", items: [home, { label: "Việc làm đã ứng tuyển" }] },
   { path: "/employer/profile", items: [home, { label: "Hồ sơ doanh nghiệp" }] },
   {
     path: "/employer/jobs",
@@ -29,7 +29,7 @@ export default function Header({ mobileOpen, onOpenNavigation }) {
   const { user } = useAuth();
   const items =
     pathname === "/"
-      ? [{ label: "Trang chủ" }]
+      ? [{ label: "Tìm việc làm" }]
       : pages.find((page) =>
           matchPath({ path: page.path, end: true }, pathname),
         )?.items || [home, { label: "Không tìm thấy trang" }];

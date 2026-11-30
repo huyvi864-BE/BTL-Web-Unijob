@@ -4,7 +4,7 @@ import {
   getMyProfile,
   patchMyProfile,
   saveMyProfile,
-} from "../api/authUserApi.js";
+} from "../api/userApi.js";
 import { errorMessage } from "../utils/profile.js";
 
 export default function useProfile(role, userId) {
@@ -75,6 +75,17 @@ export default function useProfile(role, userId) {
         await deleteMyProfile(role, { signal: controller.signal });
       } else {
         const payload = { ...values };
+        if (role === "student" && !partial) {
+          for (const field of [
+            "languages",
+            "certifications",
+            "employmentHistory",
+            "experiences",
+          ]) {
+            if (!(field in payload))
+              payload[field] = current.profile?.[field] ?? [];
+          }
+        }
         if (role === "student" && "graduationYear" in payload) {
           payload.graduationYear =
             payload.graduationYear === ""

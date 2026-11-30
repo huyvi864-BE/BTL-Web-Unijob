@@ -1,4 +1,3 @@
-// Lucian UX/UI Prompt #408 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#408
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
@@ -8,10 +7,11 @@ import {
   CircleHelp,
   FileText,
   LogOut,
+  Settings,
   Settings2,
   UserRound,
 } from "lucide-react";
-import { account as accountClasses } from "./layout.styles.js";
+import { account as accountClasses } from "./styles.js";
 import Avatar from "../common/Avatar.jsx";
 
 export default function AccountMenu({
@@ -216,15 +216,27 @@ export default function AccountMenu({
             <BriefcaseBusiness size={18} aria-hidden="true" />
           )}
           <span>
-            {student ? "Đơn ứng tuyển của tôi" : "Quản lý tin tuyển dụng"}
+            {student ? "Việc làm đã ứng tuyển" : "Quản lý tin tuyển dụng"}
           </span>
         </Link>
         <button
           type="button"
           role="menuitem"
           tabIndex={-1}
-          className={accountClasses.item}
+          aria-disabled="true"
+          title="Cài đặt (chưa triển khai)"
+          className={[accountClasses.item, "opacity-60 [cursor:default]"].join(" ")}
           style={{ "--item": 7 }}
+        >
+          <Settings size={18} aria-hidden="true" />
+          <span>Cài đặt</span>
+        </button>
+        <button
+          type="button"
+          role="menuitem"
+          tabIndex={-1}
+          className={accountClasses.item}
+          style={{ "--item": 8 }}
           onClick={() => {
             close();
             onHelp();
@@ -236,14 +248,14 @@ export default function AccountMenu({
         <div
           className={accountClasses.separator}
           role="separator"
-          style={{ "--item": 8 }}
+          style={{ "--item": 9 }}
         />
         <button
           type="button"
           role="menuitem"
           tabIndex={-1}
           className={[accountClasses.item, accountClasses.signOut].join(" ")}
-          style={{ "--item": 9 }}
+          style={{ "--item": 10 }}
           onClick={() => {
             close();
             onLogout();

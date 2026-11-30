@@ -7,17 +7,19 @@ import {
   Building2,
   CircleHelp,
   FileText,
-  House,
   LogOut,
   MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
+  Search,
   UserRound,
+  UsersRound,
   X,
 } from "lucide-react";
 import { useAuth } from "../../context/useAuth.js";
 import AccountMenu from "./AccountMenu.jsx";
-import { shell } from "./layout.styles.js";
+import { shell } from "./styles.js";
+import Logo from "../common/Logo.jsx";
 
 export default function Sidebar({
   expanded,
@@ -35,7 +37,7 @@ export default function Sidebar({
   const showLabels = expanded || mobileOpen;
   const student = user?.role === "student";
   const employer = user?.role === "employer";
-  const items = [{ to: "/", label: "Trang chủ", icon: House }];
+  const items = [{ to: "/", label: "Tìm việc làm", icon: Search }];
 
   if (student || employer) {
     items.push(
@@ -46,10 +48,15 @@ export default function Sidebar({
       },
       {
         to: student ? "/student/applications" : "/employer/jobs",
-        label: student ? "Đơn ứng tuyển" : "Tin tuyển dụng",
+        label: student ? "Việc làm đã ứng tuyển" : "Tin tuyển dụng",
         icon: student ? FileText : BriefcaseBusiness,
       },
-      { label: "Thông báo", icon: Bell },
+    );
+    if (employer) items.push(
+      { label: "Duyệt ứng viên", icon: UsersRound },
+    );
+    items.push(
+      { label: "Thông báo", icon: Bell, sectionStart: true },
       { label: "Tin nhắn", icon: MessageSquare },
       {
         label: student ? "Việc làm đã lưu" : "Ứng viên đã lưu",
@@ -104,8 +111,8 @@ export default function Sidebar({
               tabIndex={showLabels ? 0 : -1}
               onClick={onCloseMobile}
             >
-              <span className={shell.brandMark} aria-hidden="true">UJ</span>
-              <span className={shell.brandWord} aria-hidden="true">UniJob</span>
+              <span className={shell.brandMark} aria-hidden="true"><Logo markOnly decorative className="h-9" /></span>
+              <span className={shell.brandWord} aria-hidden="true"><Logo decorative className="h-8" /></span>
             </Link>
             <button
               ref={collapseButtonRef}
@@ -158,7 +165,7 @@ export default function Sidebar({
         />
       )}
       <nav className={shell.nav} aria-label="Các chức năng">
-        {items.map(({ to, label, icon: Icon }, index) =>
+        {items.map(({ to, label, icon: Icon, sectionStart }) =>
           to ? (
             <NavLink
               key={label}
@@ -192,7 +199,7 @@ export default function Sidebar({
               type="button"
               className={[
                 shell.navItem,
-                index === 3 ? shell.secondaryStart : "",
+                sectionStart ? shell.secondaryStart : "",
               ].join(" ")}
               disabled
               title={label}

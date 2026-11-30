@@ -14,7 +14,7 @@ import {
 import SkillsInput from "../SkillsInput.jsx";
 import SuggestionInput from "../SuggestionInput.jsx";
 import EditDialog from "../EditDialog.jsx";
-import { ui } from "../ui.js";
+import { ui } from "../styles.js";
 
 export default function ProfileForm({
   role,

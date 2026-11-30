@@ -1,4 +1,4 @@
-import { PROFILE_CONFIG, SKILLS, INDUSTRIES, LOCATIONS, MAX_SKILLS, MAX_SKILL_LENGTH } from '../constants/profile.js';
+import { PROFILE_CONFIG, SKILLS, INDUSTRIES, LOCATIONS, LANGUAGE_OPTIONS, MAX_SKILLS, MAX_SKILL_LENGTH } from '../constants/profile.js';
 
 export function isWebUrl(value) {
   if (!value.trim()) return true;
@@ -64,7 +64,7 @@ export function getSkillSuggestions(query, selected) {
     .slice(0, 10);
 }
 
-export function normalizeSuggestion(value) {
+function normalizeSuggestion(value) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
@@ -74,7 +74,7 @@ export function getProfileSuggestions(kind, value = '') {
   const rawQuery = comma >= 0 ? value.slice(comma + 1) : value;
   const query = normalizeSuggestion(rawQuery);
   const aliasQuery = ['hcm', 'tp hcm', 'tphcm', 'sai gon', 'saigon'].includes(query) ? 'ho chi minh' : query;
-  const source = kind === 'industry' ? INDUSTRIES : LOCATIONS;
+  const source = kind === 'language' ? LANGUAGE_OPTIONS : kind === 'industry' ? INDUSTRIES : LOCATIONS;
   return source.filter((item) => normalizeSuggestion(item).includes(aliasQuery))
     .sort((left, right) => Number(normalizeSuggestion(right).startsWith(aliasQuery)) - Number(normalizeSuggestion(left).startsWith(aliasQuery)))
     .slice(0, 8).map((label) => ({ label, value: prefix + label }));

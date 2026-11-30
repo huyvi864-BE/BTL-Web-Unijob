@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
-import { ui } from "./ui.js";
+import { ui } from "./styles.js";
 
 export default function EditDialog({
   title,

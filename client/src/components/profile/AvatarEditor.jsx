@@ -1,5 +1,4 @@
 import { Button, FormActions, FormError } from "./FormControls.jsx";
-// Lucian UX/UI Prompt #069 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#069
 import { useEffect, useRef, useState } from "react";
 import {
   ImagePlus,
@@ -20,8 +19,7 @@ import {
   exportAvatar,
   readAvatarFile,
 } from "./avatarCrop.js";
-import { crop as avatarClasses } from "./styles.js";
-import { ui } from "./ui.js";
+import { crop as avatarClasses, ui } from "./styles.js";
 
 const initialView = { x: 0, y: 0, zoom: 1, rotation: 0 };
 

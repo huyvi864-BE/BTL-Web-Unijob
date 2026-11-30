@@ -1,6 +1,7 @@
-import { ArrowLeft, BriefcaseBusiness, Check } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { Link } from "react-router";
 import { auth as layoutClasses } from "./styles.js";
+import Logo from "../common/Logo.jsx";
 
 export default function AuthLayout({
   children,
@@ -16,10 +17,7 @@ export default function AuthLayout({
           className={layoutClasses.brand}
           aria-label="UniJob, trang chủ"
         >
-          <span className={layoutClasses.brandIcon}>
-            <BriefcaseBusiness size={21} aria-hidden="true" />
-          </span>
-          Uni<span>Job</span>
+          <Logo decorative showMark={false} className="h-7 sm:h-10" />
         </Link>
         <span className={layoutClasses.tagline}>Cơ hội mới. Khởi đầu mới.</span>
         <Link to="/" className={layoutClasses.backLink}>

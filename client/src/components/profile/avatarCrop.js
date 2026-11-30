@@ -1,7 +1,7 @@
 export const CROP_STAGE = 280;
 export const CROP_FRAME = 240;
-export const AVATAR_SIZE = 512;
-export const AVATAR_MAX_BYTES = 200 * 1024;
+const AVATAR_SIZE = 512;
+const AVATAR_MAX_BYTES = 200 * 1024;
 
 export function constrainCrop(image, view) {
   const zoom = Math.max(1, Math.min(3, view.zoom));

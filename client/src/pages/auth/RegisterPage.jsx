@@ -12,13 +12,13 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 
-import { registerAccount } from "../../api/authUserApi.js";
+import { registerAccount } from "../../api/userApi.js";
 import SocialButtons from "../../components/auth/SocialButtons.jsx";
 import AuthLayout from "../../components/auth/AuthLayout.jsx";
 import Carousel from "../../components/auth/Carousel.jsx";
-import findJobs from "../../assets/register/find-jobs.png";
-import trackApplications from "../../assets/register/track-applications.png";
-import startCareer from "../../assets/register/start-career.png";
+import findJobs from "../../assets/auth/register/jobs.png";
+import trackApplications from "../../assets/auth/register/applications.png";
+import startCareer from "../../assets/auth/register/career.png";
 import { register as registerClasses } from "../../components/auth/styles.js";
 
 const slides = [

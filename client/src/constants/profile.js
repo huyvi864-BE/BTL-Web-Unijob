@@ -35,7 +35,7 @@ export const PROFILE_CONFIG = {
       {
         name: "skills",
         label: "Kỹ năng",
-        placeholder: "VD: React, Excel, Tiếng Anh",
+        placeholder: "VD: React, Excel, Giao tiếp",
         wide: true,
         hint: "Thêm tối đa 20 kỹ năng, mỗi kỹ năng 50 ký tự.",
       },
@@ -224,10 +224,6 @@ export const SKILLS = [
   "Chăm sóc khách hàng",
   "Bán hàng",
   "Gia sư",
-  "Tiếng Anh",
-  "Tiếng Nhật",
-  "Tiếng Hàn",
-  "Tiếng Trung",
   "Biên phiên dịch",
   "Giao tiếp",
   "Làm việc nhóm",
@@ -275,7 +271,6 @@ export const INDUSTRIES = [
   "Tổ chức phi lợi nhuận",
 ];
 
-// Common location names for suggestions, not an administrative directory or geocoding service.
 export const LOCATIONS = [
   "Hà Nội",
   "Thành phố Hồ Chí Minh",
@@ -302,3 +297,65 @@ export const LOCATIONS = [
   "Thanh Hóa",
   "Nam Định",
 ];
+
+
+export const LANGUAGE_LEVELS = [
+  { value: "basic", label: "Cơ bản" },
+  { value: "conversational", label: "Giao tiếp" },
+  { value: "fluent", label: "Thành thạo" },
+  { value: "native", label: "Bản ngữ / Song ngữ" },
+];
+
+export const LANGUAGE_OPTIONS = [
+  "Tiếng Việt", "Tiếng Anh", "Tiếng Nhật", "Tiếng Hàn", "Tiếng Trung",
+  "Tiếng Pháp", "Tiếng Đức", "Tiếng Tây Ban Nha", "Tiếng Ý", "Tiếng Nga",
+  "Tiếng Bồ Đào Nha", "Tiếng Thái", "Tiếng Indonesia", "Tiếng Malaysia",
+  "Tiếng Hindi", "Tiếng Ả Rập", "Tiếng Hà Lan", "Tiếng Thụy Điển",
+  "Tiếng Đan Mạch", "Tiếng Phần Lan", "Tiếng Na Uy", "Tiếng Ba Lan",
+  "Tiếng Thổ Nhĩ Kỳ", "Tiếng Philippines", "Tiếng Lào", "Tiếng Khmer",
+];
+
+export const STUDENT_RECORDS = {
+  certifications: {
+    title: "Chứng chỉ", singular: "chứng chỉ",
+    description: "Bổ sung chứng chỉ học tập, chuyên môn hoặc ngoại ngữ của bạn.",
+    empty: "Chia sẻ những chứng chỉ thể hiện quá trình học tập và phát triển của bạn.",
+    defaults: { name: "", issuer: "", issueDate: "", credentialId: "", url: "" },
+    fields: [
+      { name: "name", label: "Tên chứng chỉ", required: true, max: 120, wide: true },
+      { name: "issuer", label: "Đơn vị cấp", max: 160, wide: true },
+      { name: "issueDate", label: "Tháng cấp", type: "month" },
+      { name: "credentialId", label: "Mã chứng chỉ", max: 100 },
+      { name: "url", label: "Đường dẫn xác thực", type: "url", max: 500, wide: true },
+    ],
+  },
+  employmentHistory: {
+    title: "Lịch sử việc làm", singular: "công việc",
+    description: "Thêm công việc part-time, thực tập hoặc vị trí bạn đã đảm nhận.",
+    empty: "Bạn từng đi làm hoặc thực tập? Chia sẻ vai trò và những điều bạn đã đóng góp.",
+    defaults: { company: "", title: "", city: "", country: "", startDate: "", endDate: "", current: false, description: "" },
+    fields: [
+      { name: "company", label: "Công ty / Đơn vị", required: true, max: 160, wide: true },
+      { name: "city", label: "Thành phố", max: 120 },
+      { name: "country", label: "Quốc gia", max: 120 },
+      { name: "title", label: "Vị trí công việc", required: true, max: 120, wide: true },
+      { name: "startDate", label: "Tháng bắt đầu", type: "month", required: true },
+      { name: "endDate", label: "Tháng kết thúc", type: "month" },
+      { name: "current", label: "Tôi đang làm việc tại đây", type: "checkbox", wide: true },
+      { name: "description", label: "Mô tả công việc", multiline: true, max: 1000, wide: true },
+    ],
+  },
+  experiences: {
+    title: "Trải nghiệm khác", singular: "trải nghiệm",
+    description: "Chia sẻ hoạt động câu lạc bộ, tình nguyện, cuộc thi hoặc trải nghiệm khác.",
+    empty: "Hoạt động ngoại khóa, tình nguyện và các trải nghiệm thực tế cũng có thể làm nổi bật hồ sơ của bạn.",
+    defaults: { title: "", organization: "", startDate: "", endDate: "", description: "" },
+    fields: [
+      { name: "title", label: "Tên hoạt động / Trải nghiệm", required: true, max: 160, wide: true },
+      { name: "organization", label: "Tổ chức / Đơn vị", max: 160, wide: true },
+      { name: "startDate", label: "Tháng bắt đầu", type: "month" },
+      { name: "endDate", label: "Tháng kết thúc", type: "month" },
+      { name: "description", label: "Mô tả trải nghiệm", required: true, multiline: true, max: 1000, wide: true },
+    ],
+  },
+};

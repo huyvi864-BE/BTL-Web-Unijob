@@ -7,7 +7,7 @@ import {
   loginAccount,
   saveCurrentAvatar,
   updateCurrentAccount,
-} from "../api/authUserApi.js";
+} from "../api/userApi.js";
 import {
   getAccessToken,
   onUnauthorized,

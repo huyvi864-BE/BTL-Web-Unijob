@@ -1,4 +1,3 @@
-// Static Tailwind utilities; short markers scope descendant/state selectors.
 const font =
   "[font-family:inherit] [font-style:inherit] [font-stretch:inherit] [font-variant:inherit]";
 
@@ -25,8 +24,7 @@ export const shell = {
   iconSlot: `ws-iconSlot flex w-11 h-11 grow-0 shrink-0 basis-11 items-center
     justify-center [&>svg]:shrink-0`,
   brandMark: `ws-brandMark pointer-events-none absolute left-1 top-1 grid w-9
-    h-9 place-items-center rounded-full bg-[#181818] text-white text-[17px] font-[780]
-    tracking-[-1px] leading-none opacity-[1] visible [transition:opacity_200ms_ease_120ms,_visibility_0s_120ms]`,
+    h-9 place-items-center opacity-[1] visible [transition:opacity_200ms_ease_120ms,_visibility_0s_120ms]`,
   brandWord: `ws-brandWord pointer-events-none absolute left-1 top-0 flex h-11
     items-center text-[#181818] text-[26px] font-[750] tracking-[-1.1px] leading-none whitespace-nowrap
     opacity-[0] invisible [clip-path:inset(0_100%_0_0)] [transition:opacity_130ms_ease,_clip-path_200ms_ease,_visibility_0s_130ms]`,
@@ -47,7 +45,7 @@ export const shell = {
     overflow-x-hidden overflow-y-hidden [background:transparent] text-[#181818] text-[14px] font-medium leading-[inherit] no-underline
     text-left cursor-pointer whitespace-nowrap [transition:background-color_140ms,_color_140ms] hover:[background:#e4e8ee] [&.ws-active]:[background:#d5dae4] [&.ws-active]:text-[#181818] [&.ws-active]:font-semibold`,
   ].join(" "),
-  help: `ws-help [&_summary]:p-0 [&_summary]:rounded-[9px] [&_summary]:border-0 [&_summary]:border-none [&_summary]:border-current [&_summary]:gap-3 [&_summary]:relative
+  help: `ws-help min-w-0 [&_summary]:p-0 [&_summary]:rounded-[9px] [&_summary]:border-0 [&_summary]:border-none [&_summary]:border-current [&_summary]:gap-3 [&_summary]:relative
     [&_summary]:flex [&_summary]:w-full [&_summary]:h-11 [&_summary]:min-h-11 [&_summary]:shrink-0 [&_summary]:items-center [&_summary]:justify-start [&_summary]:box-border
     [&_summary]:overflow-x-hidden [&_summary]:overflow-y-hidden [&_summary]:[background:transparent] [&_summary]:text-[#181818] [&_summary]:[font-family:inherit] [&_summary]:text-[14px] [&_summary]:[font-style:inherit] [&_summary]:font-medium
     [&_summary]:[font-stretch:inherit] [&_summary]:[font-variant:inherit] [&_summary]:leading-[inherit] [&_summary]:no-underline [&_summary]:text-left [&_summary]:cursor-pointer [&_summary]:whitespace-nowrap [&_summary]:[transition:background-color_140ms,_color_140ms]
@@ -55,7 +53,7 @@ export const shell = {
   navLabel: "ws-navLabel grow-0 shrink-0 basis-40 min-w-0",
   active: "ws-active",
   secondaryStart: "ws-secondaryStart mt-5",
-  railBottom: "ws-railBottom gap-1 shrink-0 grid pt-4 mt-auto",
+  railBottom: "ws-railBottom gap-1 grid w-full min-w-0 grid-cols-1 shrink-0 pt-4 mt-auto",
   helpContent: `ws-helpContent p-5 rounded-[12px] border border-solid border-[#d8e2da] absolute z-[35]
     left-[calc(100%_+_15px)] bottom-0 w-[290px] [background:#fff] [box-shadow:0_12px_36px_#18372518] [&_strong]:block [&_strong]:text-[15px] [&_p]:mt-[9px]
     [&_p]:text-[#444] [&_p]:text-[13px] [&_p]:leading-[1.7] max-[760.01px]:left-0 max-[760.01px]:bottom-[50px] max-[760.01px]:w-57`,
@@ -65,9 +63,8 @@ export const shell = {
     min-[1700px]:px-9 max-[760.01px]:px-[14px] max-[760.01px]:pt-[18px] max-[760.01px]:pb-7`,
   pageNavigation: `ws-pageNavigation gap-3 flex min-h-[43px] flex-wrap items-center mb-[23px] max-[760.01px]:gap-[10px]
     max-[760.01px]:flex-nowrap max-[760.01px]:mb-[18px]`,
-  footer: `ws-footer py-[18px] px-[30px] gap-3 flex items-center [border-top-width:1px] [border-top-style:solid]
-    [border-top-color:#e2e8e3] text-[#444] text-[11px] [&>span:first-child]:text-[#181818] [&>span:first-child]:text-[15px] [&>span:first-child]:font-bold [&>svg]:ml-auto max-[760.01px]:p-4
-    max-[760.01px]:text-[10px]`,
+  footer: `ws-footer flex min-h-[68px] flex-wrap items-center justify-center text-center gap-x-4 gap-y-2 border-t border-[#e2e6ec]
+    px-[30px] py-4 text-[11px] leading-5 text-[#5e6775] max-[760.01px]:px-4 max-[760.01px]:text-[10px]`,
   mobileClose: `ws-mobileClose hidden max-[760.01px]:p-0 max-[760.01px]:rounded-[8px] max-[760.01px]:border-0 max-[760.01px]:border-none max-[760.01px]:border-current max-[760.01px]:grid
     max-[760.01px]:absolute max-[760.01px]:top-4 max-[760.01px]:right-0 max-[760.01px]:w-8 max-[760.01px]:h-8 max-[760.01px]:items-center max-[760.01px]:justify-items-center max-[760.01px]:[background:#e2e6ec]
     max-[760.01px]:text-[#181818]`,

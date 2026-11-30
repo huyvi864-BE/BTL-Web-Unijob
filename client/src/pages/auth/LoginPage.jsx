@@ -12,7 +12,7 @@ import { Link, Navigate } from "react-router";
 
 import SocialButtons from "../../components/auth/SocialButtons.jsx";
 import AuthLayout from "../../components/auth/AuthLayout.jsx";
-import illustration from "../../assets/unijob-login.webp";
+import illustration from "../../assets/auth/login.webp";
 import { useAuth } from "../../context/useAuth.js";
 import { login as loginClasses } from "../../components/auth/styles.js";
 

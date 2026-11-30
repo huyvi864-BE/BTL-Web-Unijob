@@ -1,7 +1,6 @@
 import { Button, FormActions } from "../FormControls.jsx";
 import {
   Building2,
-  Code2,
   ExternalLink,
   FileText,
   Globe,
@@ -11,8 +10,8 @@ import {
 } from "lucide-react";
 import EditDialog from "../EditDialog.jsx";
 import Avatar from "../../common/Avatar.jsx";
-import { preview } from "../styles.js";
-import { ui } from "../ui.js";
+import StudentSections from "../StudentSections.jsx";
+import { preview, ui } from "../styles.js";
 
 export default function Preview({ role, profile, user, onClose }) {
   const student = role === "student";
@@ -97,7 +96,7 @@ export default function Preview({ role, profile, user, onClose }) {
           </section>
           <section className={preview.previewWide}>
             <h3>
-              <FileText size={18} aria-hidden="true" />
+              {!student && <FileText size={18} aria-hidden="true" />}
               {student ? "Giới thiệu bản thân" : "Giới thiệu doanh nghiệp"}
             </h3>
             <p className={ui.biography}>
@@ -107,7 +106,6 @@ export default function Preview({ role, profile, user, onClose }) {
           {student && (
             <section className={preview.previewWide}>
               <h3>
-                <Code2 size={18} aria-hidden="true" />
                 Kỹ năng
               </h3>
               {profile?.skills?.length ? (
@@ -123,7 +121,7 @@ export default function Preview({ role, profile, user, onClose }) {
           )}
           <section className={preview.previewWide}>
             <h3>
-              <Globe size={18} aria-hidden="true" />
+              {!student && <Globe size={18} aria-hidden="true" />}
               {student ? "Portfolio & dự án" : "Website doanh nghiệp"}
             </h3>
             {url ? (
@@ -140,6 +138,7 @@ export default function Preview({ role, profile, user, onClose }) {
               <p className={ui.muted}>Chưa bổ sung đường dẫn.</p>
             )}
           </section>
+          {student && <div className={preview.previewWide}><StudentSections profile={profile} readOnly /></div>}
         </div>
       </div>
       <FormActions>

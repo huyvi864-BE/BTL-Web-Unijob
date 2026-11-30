@@ -1,4 +1,3 @@
-// Static Tailwind utilities; short markers scope descendant/state selectors.
 const font =
   "[font-family:inherit] [font-style:inherit] [font-stretch:inherit] [font-variant:inherit]";
 
@@ -9,21 +8,18 @@ export const auth = {
     before:w-55 before:h-55 before:[box-shadow:0_0_0_28px_#ffffff55,_0_0_0_29px_#d6caef60] before:content-[""] before:pointer-events-none [&_:is(a,_button,_[tabindex]):focus-visible]:[outline-width:3px] [&_:is(a,_button,_[tabindex]):focus-visible]:[outline-style:solid] [&_:is(a,_button,_[tabindex]):focus-visible]:[outline-color:#7016e8]
     [&_:is(a,_button,_[tabindex]):focus-visible]:[outline-offset:4px]`,
   header: `auth-header px-[clamp(16px,_2vw,_32px)] mx-0 gap-6 w-full flex min-h-[86px] shrink-0
-    items-center max-[820.01px]:px-5 max-[820.01px]:min-h-[78px] max-[380.01px]:px-4`,
+    items-center max-[820.01px]:gap-3 max-[820.01px]:px-5 max-[820.01px]:min-h-[78px] max-[380.01px]:px-4`,
   surface: `auth-surface py-[clamp(28px,_3vh,_42px)] px-[clamp(24px,_4vw,_64px)] mx-0 gap-[clamp(32px,_6vw,_120px)] w-full flex grow
     shrink basis-[0%] min-h-0 grid-cols-[minmax(0,_1fr)_minmax(0,_1fr)] items-center [background:#ffffff70] max-[1050.01px]:py-[30px] max-[1050.01px]:px-7
     max-[820.01px]:py-[30px] max-[820.01px]:px-6 max-[820.01px]:w-full max-[380.01px]:py-6 max-[380.01px]:px-[18px]`,
   footer: `auth-footer px-4 mx-0 gap-[13px] w-full flex min-h-13 shrink-0
     items-center justify-center flex-wrap mt-auto pt-3 pb-[max(12px,_env(safe-area-inset-bottom))] text-[#83798f] text-[12px]
     [&>span]:gap-[5px] [&>span]:inline-flex [&>span]:items-center [&_svg]:text-[#609b86] max-[820.01px]:gap-2 max-[820.01px]:min-h-12 max-[820.01px]:text-[11px]`,
-  brand: `auth-brand inline-flex items-center text-[color:var(--auth-ink)] text-[27px] font-extrabold tracking-[-1.2px] no-underline
-    [&>span:last-child]:text-[color:var(--auth-purple)] max-[820.01px]:text-[24px]`,
-  brandIcon: `auth-brandIcon rounded-[13px] grid w-[42px] h-[42px] mr-[10px] items-center justify-items-center
-    [background:var(--auth-purple)] text-[white] [box-shadow:0_6px_16px_#7016e826] max-[820.01px]:rounded-[11px] max-[820.01px]:w-[37px] max-[820.01px]:h-[37px]`,
+  brand: "auth-brand inline-flex shrink-0 items-center no-underline",
   tagline:
-    "auth-tagline pl-6 [border-left-width:1px] [border-left-style:solid] [border-left-color:#dcd6e7] text-[color:var(--auth-muted)] text-[13px]",
+    "auth-tagline pl-6 [border-left-width:1px] [border-left-style:solid] [border-left-color:#dcd6e7] text-[color:var(--auth-muted)] text-[13px] max-[820.01px]:hidden",
   backLink: `auth-backLink px-[14px] rounded-[999px] border border-solid border-[#e7e0ef] gap-2 inline-flex
-    min-h-[42px] items-center ml-auto [background:#ffffff9c] text-[#5e4f70] text-[14px] no-underline [transition:background_160ms,_color_160ms]
+    min-h-[42px] shrink-0 items-center ml-auto [background:#ffffff9c] text-[#5e4f70] text-[14px] no-underline [transition:background_160ms,_color_160ms]
     hover:[background:white] hover:text-[color:var(--auth-purple)] max-[820.01px]:px-[11px] max-[820.01px]:text-[12px] max-[380.01px]:gap-1`,
   columns: `auth-columns mx-auto gap-[clamp(40px,_5vw,_96px)] grid w-full max-w-329 grid-cols-[minmax(0,_0.92fr)_minmax(0,_1.08fr)] items-center
     max-[1050.01px]:gap-8 max-[820.01px]:gap-8 max-[820.01px]:max-w-140 max-[820.01px]:grid-cols-[minmax(0,_1fr)]`,
@@ -96,9 +92,6 @@ export const login = {
     [&_a]:font-[650] [&_a]:no-underline [&_a:hover]:underline [&_a:hover]:[text-underline-offset:3px]`,
   feature: `login-feature rounded-[27px] border border-solid border-[#e5f3ed] relative flex w-[min(100%,_660px)]
     min-h-0 flex-col justify-start justify-self-center overflow-x-hidden overflow-y-hidden pt-4 [background:linear-gradient(150deg,_#f3fcf8,_#d2f4e8)]`,
-  featureBadge: `login-featureBadge py-2 px-3 rounded-[999px] border border-solid border-[#d3e9df] gap-[7px]
-    absolute top-[22px] left-6 z-[1] inline-flex items-center [background:#ffffffed] text-[#43705c]
-    text-[11px] font-semibold max-[1050.01px]:top-[15px] max-[1050.01px]:left-4`,
   illustration: `login-illustration block w-full h-auto max-h-105 mt-11 mb-0 object-contain
     [mix-blend-mode:multiply]`,
   featureCopy: `login-featureCopy px-[clamp(24px,_3vw,_40px)] gap-[18px] relative flex [align-items:end] justify-between pt-7

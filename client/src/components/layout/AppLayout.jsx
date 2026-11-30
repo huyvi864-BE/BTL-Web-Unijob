@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Outlet } from "react-router";
+import { useAuth } from "../../context/useAuth.js";
+import GuestLayout from "./guest/Layout.jsx";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import Sidebar from "./Sidebar.jsx";
-import { shell } from "./layout.styles.js";
+import { shell } from "./styles.js";
 
 export default function AppLayout() {
   const [expanded, setExpanded] = useState(false);
@@ -45,4 +47,22 @@ export default function AppLayout() {
       </div>
     </div>
   );
+}
+
+export function SiteLayout() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div
+        className="grid min-h-svh place-items-center bg-white px-6 text-sm text-[#52615a]"
+        role="status"
+        aria-live="polite"
+      >
+        Đang khôi phục phiên đăng nhập…
+      </div>
+    );
+  }
+
+  return user ? <AppLayout /> : <GuestLayout />;
 }

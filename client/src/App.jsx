@@ -1,13 +1,12 @@
 import { Route, Routes } from "react-router";
 
 import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
-import AppLayout from "./components/layout/AppLayout.jsx";
+import AppLayout, { SiteLayout } from "./components/layout/AppLayout.jsx";
+import HomePage from "./pages/home/HomePage.jsx";
 
 import LoginPage from "./pages/auth/LoginPage.jsx";
 import RegisterPage from "./pages/auth/RegisterPage.jsx";
-import StudentProfile from "./pages/profile/StudentProfile.jsx";
-import CompanyProfile from "./pages/profile/CompanyProfile.jsx";
-import JobListPage from "./pages/jobs/JobListPage.jsx";
+import ProfilePage from "./pages/profile/ProfilePage.jsx";
 import JobDetailPage from "./pages/jobs/JobDetailPage.jsx";
 import EmployerJobDashboard from "./pages/jobs/EmployerJobDashboard.jsx";
 import StudentApplicationsPage from "./pages/applications/StudentApplicationsPage.jsx";
@@ -19,11 +18,15 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      <Route element={<AppLayout />}>
-        <Route path="/" element={<JobListPage />} />
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<HomePage />} />
         <Route path="/jobs/:id" element={<JobDetailPage />} />
+        <Route path="*" element={<p className="mx-auto max-w-5xl px-5 py-16">Không tìm thấy trang.</p>} />
+      </Route>
+
+      <Route element={<AppLayout />}>
         <Route element={<ProtectedRoute role="student" />}>
-          <Route path="/student/profile" element={<StudentProfile />} />
+          <Route path="/student/profile" element={<ProfilePage role="student" />} />
 
           <Route
             path="/student/applications"
@@ -32,7 +35,7 @@ export default function App() {
         </Route>
 
         <Route element={<ProtectedRoute role="employer" />}>
-          <Route path="/employer/profile" element={<CompanyProfile />} />
+          <Route path="/employer/profile" element={<ProfilePage role="employer" />} />
 
           <Route path="/employer/jobs" element={<EmployerJobDashboard />} />
 
@@ -42,7 +45,6 @@ export default function App() {
           />
         </Route>
 
-        <Route path="*" element={<p>Không tìm thấy trang.</p>} />
       </Route>
     </Routes>
   );

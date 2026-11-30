@@ -1,4 +1,4 @@
-import { ui } from "./ui.js";
+import { ui } from "./styles.js";
 
 const variants = {
   primary: ui.primaryButton,

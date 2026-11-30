@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Check, ChevronDown, X } from "lucide-react";
 import { getProfileSuggestions } from "../../utils/profile.js";
-import { ui } from "./ui.js";
+import { ui } from "./styles.js";
 
 export default function SuggestionInput({
   id,
@@ -24,11 +24,11 @@ export default function SuggestionInput({
   const options = getProfileSuggestions(kind, value);
   const expanded = open && !disabled && options.length > 0;
   const hint =
-    kind === "industry"
+    kind === "language" ? null : kind === "industry"
       ? "Chọn lĩnh vực gợi ý hoặc nhập lĩnh vực của bạn."
       : "Gõ địa điểm để xem gợi ý. Bạn vẫn có thể nhập đầy đủ số nhà, đường và khu vực.";
   const suggestionLabel =
-    kind === "industry" ? "Gợi ý lĩnh vực hoạt động" : "Gợi ý địa chỉ";
+    kind === "language" ? "Gợi ý ngôn ngữ" : kind === "industry" ? "Gợi ý lĩnh vực hoạt động" : "Gợi ý địa chỉ";
 
   function choose(option) {
     onChange(option.value);
@@ -69,6 +69,7 @@ export default function SuggestionInput({
         <input
           id={id}
           name={name}
+          className={kind === "language" ? "h-11 [color-scheme:light]" : undefined}
           ref={(element) => {
             inputElement.current = element;
             inputRef(element);
@@ -84,7 +85,7 @@ export default function SuggestionInput({
               : undefined
           }
           aria-invalid={Boolean(error)}
-          aria-describedby={id + "-hint" + (error ? " " + id + "-error" : "")}
+          aria-describedby={[hint ? id + "-hint" : "", error ? id + "-error" : ""].filter(Boolean).join(" ") || undefined}
           autoComplete="off"
           placeholder={placeholder}
           maxLength={maxLength}
@@ -102,11 +103,12 @@ export default function SuggestionInput({
           onBlur={(event) => {
             onBlur();
             const next = event.relatedTarget;
-            const formAction =
+            const dialog = event.currentTarget.closest("dialog");
+            const buttonAction =
               next?.tagName === "BUTTON" &&
-              next.form === event.currentTarget.form;
-            // Keep the footer in place until a save/cancel click completes.
-            if (!rootRef.current?.contains(next) && !formAction) setOpen(false);
+              (next.form === event.currentTarget.form ||
+                (dialog && next.closest("dialog") === dialog));
+            if (!rootRef.current?.contains(next) && !buttonAction) setOpen(false);
           }}
           onKeyDown={handleKeyDown}
         />
@@ -115,7 +117,7 @@ export default function SuggestionInput({
             type="button"
             className={ui.suggestionClear}
             aria-label={
-              kind === "industry"
+              kind === "language" ? "Xóa ngôn ngữ đang nhập" : kind === "industry"
                 ? "Xóa lĩnh vực đang nhập"
                 : "Xóa địa chỉ đang nhập"
             }
@@ -163,11 +165,11 @@ export default function SuggestionInput({
           ))}
         </ul>
       )}
-      <small id={id + "-hint"} className={ui.suggestionHint}>
+      {hint && <small id={id + "-hint"} className={ui.suggestionHint}>
         {open && value.trim() && !options.length
           ? "Chưa có gợi ý phù hợp. Bạn có thể lưu nội dung đã nhập."
           : hint}
-      </small>
+      </small>}
       {error && (
         <small id={id + "-error"} className={ui.fieldError} role="alert">
           {error}

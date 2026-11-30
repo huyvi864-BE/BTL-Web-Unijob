@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { appendSkills, getSkillSuggestions } from "../../utils/profile.js";
 import { MAX_SKILLS } from "../../constants/profile.js";
-import { ui } from "./ui.js";
+import { ui } from "./styles.js";
 
 export default function SkillsInput({
   id,
@@ -152,7 +152,6 @@ export default function SkillsInput({
             const formAction =
               next?.tagName === "BUTTON" &&
               next.form === event.currentTarget.form;
-            // Keep the footer in place until a save/cancel click completes.
             if (!rootRef.current?.contains(next) && !formAction) setOpen(false);
           }}
           onPaste={(event) => {
