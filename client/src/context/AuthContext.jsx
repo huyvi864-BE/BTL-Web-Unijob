@@ -1,18 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { CanceledError } from 'axios';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CanceledError } from "axios";
 
-import { getCurrentUser, loginAccount } from '../api/authUserApi.js';
+import {
+  deleteCurrentAvatar,
+  getCurrentUser,
+  loginAccount,
+  saveCurrentAvatar,
+  updateCurrentAccount,
+} from "../api/userApi.js";
 import {
   getAccessToken,
   onUnauthorized,
   setAccessToken,
-} from '../api/axiosClient.js';
-import { AuthContext } from './useAuth.js';
+} from "../api/axiosClient.js";
+import { AuthContext } from "./useAuth.js";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(() => Boolean(getAccessToken()));
-  const [restoreError, setRestoreError] = useState('');
+  const [restoreError, setRestoreError] = useState("");
   const [restoreAttempt, setRestoreAttempt] = useState(0);
   const requestGeneration = useRef(0);
   const pendingRequest = useRef(null);
@@ -25,12 +31,16 @@ export function AuthProvider({ children }) {
 
   useEffect(() => () => cancelPendingRequest(), [cancelPendingRequest]);
 
-  useEffect(() => onUnauthorized(() => {
-    cancelPendingRequest();
-    setUser(null);
-    setRestoreError('');
-    setLoading(false);
-  }), [cancelPendingRequest]);
+  useEffect(
+    () =>
+      onUnauthorized(() => {
+        cancelPendingRequest();
+        setUser(null);
+        setRestoreError("");
+        setLoading(false);
+      }),
+    [cancelPendingRequest],
+  );
 
   useEffect(() => {
     const token = getAccessToken();
@@ -42,9 +52,11 @@ export function AuthProvider({ children }) {
     pendingRequest.current = controller;
 
     function isCurrentRequest() {
-      return !controller.signal.aborted
-        && generation === requestGeneration.current
-        && token === getAccessToken();
+      return (
+        !controller.signal.aborted &&
+        generation === requestGeneration.current &&
+        token === getAccessToken()
+      );
     }
 
     async function restoreSession() {
@@ -58,13 +70,19 @@ export function AuthProvider({ children }) {
           setAccessToken(null);
           setUser(null);
         } else {
-          setRestoreError('Chưa thể xác minh phiên đăng nhập. Hãy kiểm tra kết nối và thử lại.');
+          setRestoreError(
+            "Chưa thể xác minh phiên đăng nhập. Hãy kiểm tra kết nối và thử lại.",
+          );
         }
       } finally {
-        if (!controller.signal.aborted && generation === requestGeneration.current) {
+        if (
+          !controller.signal.aborted &&
+          generation === requestGeneration.current
+        ) {
           setLoading(false);
         }
-        if (pendingRequest.current === controller) pendingRequest.current = null;
+        if (pendingRequest.current === controller)
+          pendingRequest.current = null;
       }
     }
 
@@ -82,22 +100,30 @@ export function AuthProvider({ children }) {
     pendingRequest.current = controller;
     setAccessToken(null);
     setUser(null);
-    setRestoreError('');
+    setRestoreError("");
     setLoading(false);
 
     try {
-      const session = await loginAccount(credentials, { signal: controller.signal });
+      const session = await loginAccount(credentials, {
+        signal: controller.signal,
+      });
 
-      if (controller.signal.aborted || generation !== requestGeneration.current) {
-        throw new CanceledError('Yêu cầu đăng nhập đã được thay thế.');
+      if (
+        controller.signal.aborted ||
+        generation !== requestGeneration.current
+      ) {
+        throw new CanceledError("Yêu cầu đăng nhập đã được thay thế.");
       }
 
       setAccessToken(session.accessToken);
       setUser(session.user);
       return session.user;
     } catch (error) {
-      if (controller.signal.aborted || generation !== requestGeneration.current) {
-        throw new CanceledError('Yêu cầu đăng nhập đã được thay thế.');
+      if (
+        controller.signal.aborted ||
+        generation !== requestGeneration.current
+      ) {
+        throw new CanceledError("Yêu cầu đăng nhập đã được thay thế.");
       }
       throw error;
     } finally {
@@ -109,8 +135,35 @@ export function AuthProvider({ children }) {
     cancelPendingRequest();
     setAccessToken(null);
     setUser(null);
-    setRestoreError('');
+    setRestoreError("");
     setLoading(false);
+  }
+
+  async function applyUserUpdate(operation) {
+    const token = getAccessToken();
+    const generation = requestGeneration.current;
+    const currentUser = await operation();
+
+    if (
+      !token ||
+      token !== getAccessToken() ||
+      generation !== requestGeneration.current
+    ) {
+      throw new CanceledError("Phiên đăng nhập đã thay đổi.");
+    }
+
+    setUser(currentUser);
+    return currentUser;
+  }
+
+  function updateAccount(details) {
+    return applyUserUpdate(() => updateCurrentAccount(details));
+  }
+  function updateAvatar(avatarUrl, options) {
+    return applyUserUpdate(() => saveCurrentAvatar(avatarUrl, options));
+  }
+  function removeAvatar(options) {
+    return applyUserUpdate(() => deleteCurrentAvatar(options));
   }
 
   function retryRestore() {
@@ -119,13 +172,25 @@ export function AuthProvider({ children }) {
       return;
     }
     cancelPendingRequest();
-    setRestoreError('');
+    setRestoreError("");
     setLoading(true);
     setRestoreAttempt((attempt) => attempt + 1);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, restoreError, retryRestore, login, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        restoreError,
+        retryRestore,
+        login,
+        logout,
+        updateAccount,
+        updateAvatar,
+        removeAvatar,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

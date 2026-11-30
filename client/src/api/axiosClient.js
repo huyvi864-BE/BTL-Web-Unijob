@@ -33,7 +33,6 @@ export function setAccessToken(token) {
       window.sessionStorage.removeItem(TOKEN_KEY);
     }
   } catch {
-    // phiên vẫn dùng được trong bộ nhớ.
   }
 }
 
