@@ -1,7 +1,5 @@
 import Job from '../models/Job.js';
 
-const TEMP_EMPLOYER_ID = '650000000000000000000001';
-
 export const getAllJobs = async (req, res, next) => {
   try {
     const { keyword, category, location, jobType, page = 1, limit = 9 } = req.query;
@@ -43,8 +41,7 @@ export const getAllJobs = async (req, res, next) => {
 
 export const getMyJobs = async (req, res, next) => {
   try {
-    const employerId = req.user?._id || req.query.employerId || TEMP_EMPLOYER_ID;
-    const jobs = await Job.find({ employer: employerId }).sort({ createdAt: -1 });
+    const jobs = await Job.find({ employer: req.user.id }).sort({ createdAt: -1 });
     res.status(200).json({ success: true, data: jobs });
   } catch (error) {
     next(error);
@@ -65,10 +62,9 @@ export const getJobById = async (req, res, next) => {
 
 export const createJob = async (req, res, next) => {
   try {
-    const employerId = req.user?._id || req.body.employer || TEMP_EMPLOYER_ID;
     const newJob = await Job.create({
       ...req.body,
-      employer: employerId,
+      employer: req.user.id,
     });
 
     res.status(201).json({
@@ -88,14 +84,22 @@ export const updateJob = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Không tìm thấy tin tuyển dụng' });
     }
 
-    if (req.user && job.employer.toString() !== req.user._id.toString()) {
+    if (job.employer.toString() !== req.user.id) {
       return res.status(403).json({ success: false, message: 'Bạn không có quyền sửa tin này' });
     }
 
-    const updatedJob = await Job.findByIdAndUpdate(req.params.id, req.body, {
+    const updateData = { ...req.body };
+    delete updateData.employer;
+    delete updateData._id;
+
+    const updatedJob = await Job.findByIdAndUpdate(req.params.id, updateData, {
       new: true,
       runValidators: true,
     });
+
+    if (!updatedJob) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy tin tuyển dụng' });
+    }
 
     res.status(200).json({
       success: true,
@@ -114,7 +118,7 @@ export const deleteJob = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Không tìm thấy tin tuyển dụng' });
     }
 
-    if (req.user && job.employer.toString() !== req.user._id.toString()) {
+    if (job.employer.toString() !== req.user.id) {
       return res.status(403).json({ success: false, message: 'Bạn không có quyền xóa tin này' });
     }
 

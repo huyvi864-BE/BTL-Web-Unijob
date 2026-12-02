@@ -2,12 +2,11 @@ import { useState, useEffect } from 'react';
 import useJobStore from '../../store/jobStore';
 
 const CATEGORIES = [
-  'Công nghệ thông tin',
+  'IT & Phần mềm',
   'Marketing & Truyền thông',
-  'Kinh doanh & Bán hàng',
-  'Giáo dục & Đào tạo',
-  'Thiết kế & Sáng tạo',
-  'Dịch vụ & F&B',
+  'F&B & Dịch vụ',
+  'Gia sư & Đào tạo',
+  'Bán hàng & CSKH',
   'Khác',
 ];
 
@@ -20,7 +19,7 @@ const JOB_TYPES = [
 const DEFAULT_FORM = {
   title: '',
   companyName: '',
-  category: 'Công nghệ thông tin',
+  category: 'IT & Phần mềm',
   jobType: 'Part-time',
   salary: '',
   location: '',
@@ -44,7 +43,7 @@ const JobFormModal = ({ isOpen, onClose, initialData = null }) => {
         setFormData({
           title: initialData.title || '',
           companyName: initialData.companyName || '',
-          category: initialData.category || 'Công nghệ thông tin',
+          category: initialData.category || 'IT & Phần mềm',
           jobType: initialData.jobType || 'Part-time',
           salary: initialData.salary || '',
           location: initialData.location || '',
@@ -112,6 +111,7 @@ const JobFormModal = ({ isOpen, onClose, initialData = null }) => {
               {formError}
             </div>
           )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -209,14 +209,16 @@ const JobFormModal = ({ isOpen, onClose, initialData = null }) => {
               />
             </div>
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Hạn nộp hồ sơ
+                Hạn nộp hồ sơ <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
                 name="deadline"
+                required
                 value={formData.deadline}
                 onChange={handleChange}
                 className="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -254,6 +256,7 @@ const JobFormModal = ({ isOpen, onClose, initialData = null }) => {
               className="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Yêu cầu ứng viên <span className="text-red-500">*</span>
@@ -267,6 +270,7 @@ const JobFormModal = ({ isOpen, onClose, initialData = null }) => {
               className="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
+
           <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
             <button
               type="button"
@@ -292,4 +296,5 @@ const JobFormModal = ({ isOpen, onClose, initialData = null }) => {
     </div>
   );
 };
+
 export default JobFormModal;

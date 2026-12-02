@@ -6,7 +6,8 @@ const JOB_TYPE_STYLES = {
   'Part-time': 'bg-blue-50 text-blue-700 border-blue-200',
   Internship: 'bg-purple-50 text-purple-700 border-purple-200',
   Remote: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-}; 
+};
+
 const JobDetailPage = () => {
   const { id } = useParams();
   const { currentJob, isLoading, error, fetchJobById } = useJobStore();
@@ -17,6 +18,7 @@ const JobDetailPage = () => {
       fetchJobById(id);
     }
   }, [id, fetchJobById]);
+
   if (isLoading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
@@ -26,6 +28,7 @@ const JobDetailPage = () => {
       </div>
     );
   }
+
   if (error || !currentJob) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-12 text-center">
@@ -135,6 +138,7 @@ const JobDetailPage = () => {
             )}
           </div>
         </div>
+
         <div className="space-y-6">
           <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
             <h3 className="text-base font-bold text-gray-900 mb-4">
@@ -168,7 +172,7 @@ const JobDetailPage = () => {
 
             {appliedNotice && !isClosed && (
               <div className="mt-3 p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-800">
-                Tv3
+                Chức năng nộp hồ sơ trực tuyến đang được hoàn thiện
               </div>
             )}
           </div>
@@ -177,4 +181,5 @@ const JobDetailPage = () => {
     </div>
   );
 };
+
 export default JobDetailPage;
