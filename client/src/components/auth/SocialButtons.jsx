@@ -26,7 +26,7 @@ function GoogleIcon() {
 function LinkedInIcon() {
   return (
     <svg className={socialClasses.icon} viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="2" fill="#6D13DC" />
+      <rect x="2" y="2" width="20" height="20" rx="2" fill="#0A66C2" />
       <circle cx="7" cy="7" r="1.4" fill="#fff" />
       <path
         fill="#fff"
