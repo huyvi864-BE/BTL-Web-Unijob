@@ -112,20 +112,20 @@ export const banner = {
 };
 
 export const layout = {
-  page: `pf-page p-0 [--accent:#108a00] [--ink:#181818] [--muted:#676767] text-[color:var(--ink)] [font-family:Inter,_ui-sans-serif,_system-ui,_-apple-system,_'Segoe_UI',_sans-serif] [&_:is(a,_button):focus-visible]:[outline-width:3px]
+  page: `pf-page @container/profile-page p-0 [--accent:#108a00] [--ink:#181818] [--muted:#676767] text-[color:var(--ink)] [font-family:Inter,_ui-sans-serif,_system-ui,_-apple-system,_'Segoe_UI',_sans-serif] [&_:is(a,_button):focus-visible]:[outline-width:3px]
     [&_:is(a,_button):focus-visible]:[outline-style:solid] [&_:is(a,_button):focus-visible]:[outline-color:#76ae68] [&_:is(a,_button):focus-visible]:[outline-offset:4px] max-[760.01px]:pt-0 motion-reduce:[&_*]:[transition:none]`,
-  identity: `pf-identity gap-[22px] flex items-center min-w-0 max-[1390.01px]:gap-[17px] max-[980.01px]:gap-[17px] max-[760.01px]:gap-[15px]
-    max-[760.01px]:w-full`,
+  identity: `pf-identity gap-[22px] flex items-center min-w-0 max-[1390.01px]:gap-[17px] max-[980.01px]:gap-[17px] @max-[700px]/profile:gap-[15px]
+    @max-[700px]/profile:w-full`,
   location: `pf-location gap-[6px] flex items-start text-[#444444] text-[13px] leading-[1.6] [&_svg]:shrink-0
     [&_svg]:mt-[2px] [&_.ui-editButton]:border-[transparent] [&_.ui-editButton]:w-[23px] [&_.ui-editButton]:h-[23px] [&_.ui-editButton]:mt-[-2px] [&_.ui-editButton]:mr-0 [&_.ui-editButton]:mb-0 [&_.ui-editButton]:ml-[2px]
-    [&_.ui-editButton_svg]:m-0 [&_.ui-editButton_svg]:w-3 max-[760.01px]:text-[11px]`,
+    [&_.ui-editButton_svg]:m-0 [&_.ui-editButton_svg]:w-3 @max-[700px]/profile:text-[11px]`,
   headerActions: `pf-headerActions gap-[13px] flex items-end shrink-0 flex-col max-[980.01px]:[&_.ui-primaryButton]:px-[17px] max-[980.01px]:[&_.ui-primaryButton]:text-[12px]
-    max-[760.01px]:w-full max-[760.01px]:items-start max-[760.01px]:flex-row max-[760.01px]:flex-wrap max-[760.01px]:gap-y-3 max-[760.01px]:gap-x-4 max-[760.01px]:[&_.ui-primaryButton]:min-h-[43px] max-[760.01px]:[&_.ui-primaryButton]:text-[13px]`,
+    @max-[700px]/profile:w-full @max-[700px]/profile:items-start @max-[700px]/profile:flex-row @max-[700px]/profile:flex-wrap @max-[700px]/profile:gap-y-3 @max-[700px]/profile:gap-x-4 @max-[700px]/profile:[&_.ui-primaryButton]:min-h-[43px] @max-[700px]/profile:[&_.ui-primaryButton]:text-[13px]`,
   headerLink: `pf-headerLink gap-[7px] flex items-center text-[#5e6775] text-[12px] no-underline hover:text-[#108a00]
-    max-[760.01px]:min-h-[42px] max-[760.01px]:text-[11px]`,
+    @max-[700px]/profile:min-h-[42px] @max-[700px]/profile:text-[11px]`,
   sectionHeading: `pf-sectionHeading gap-4 flex items-start justify-between [&_h2]:m-0 [&_h2]:gap-[10px] [&_h2]:text-[#181818]
     [&_h2]:text-[21px] [&_h2]:font-[550] [&_h2]:tracking-[-.4px] [&_h2]:leading-[1.5] [&_h2]:flex [&_h2]:items-center [&_h2_svg]:shrink-0 [&_h2_svg]:text-[#6b7280]
-    [&_h2_svg]:[stroke-width:1.5] max-[760.01px]:[&_h2]:text-[18px]`,
+    [&_h2_svg]:[stroke-width:1.5] @max-[700px]/profile:[&_h2]:text-[18px]`,
   contactRow: `pf-contactRow gap-[10px] flex items-start mt-[15px] text-[#444444] text-[13px] leading-[1.65]
     [&_svg]:shrink-0 [&_svg]:mt-[2px] [&_svg]:text-[#6b7280] [&_span]:min-w-0 [&_span]:[overflow-wrap:anywhere]`,
   companyFacts: `pf-companyFacts [&_p]:gap-[9px] [&_p]:flex [&_p]:items-start [&_p]:mt-[14px] [&_p]:text-[#444444] [&_p]:text-[13px] [&_p]:leading-[1.7]
@@ -138,25 +138,25 @@ export const layout = {
   profileFooter: `pf-profileFooter py-5 px-[30px] gap-3 flex items-center flex-wrap justify-between
     [&_p]:m-0 [&_p]:text-[#686868] [&_p]:text-[11px] [&_p]:leading-[1.7] [&_button]:p-0 [&_button]:border-0 [&_button]:border-none [&_button]:border-current
     [&_button]:gap-[5px] [&_button]:inline-flex [&_button]:items-center [&_button]:[background:transparent] [&_button]:text-[#686868] [&_button]:text-[11px] [&_button]:cursor-pointer [&_button:hover]:text-[#181818]
-    max-[980.01px]:py-5 max-[980.01px]:px-[25px] max-[760.01px]:py-[19px] max-[760.01px]:px-5`,
-  profileCard: `pf-profileCard rounded-[19px] border border-solid border-[#e2e6ec] overflow-x-hidden overflow-y-hidden [background:#fff]
+    max-[980.01px]:py-5 max-[980.01px]:px-[25px] @max-[700px]/profile:py-[19px] @max-[700px]/profile:px-5`,
+  profileCard: `pf-profileCard @container/profile rounded-[19px] border border-solid border-[#e2e6ec] overflow-x-hidden overflow-y-hidden [background:#fff]
     min-w-0 max-[480.01px]:rounded-[14px]`,
   profileHeader: `pf-profileHeader p-[30px] gap-6 flex items-center justify-between [border-bottom-width:1px] [border-bottom-style:solid]
-    [border-bottom-color:#e2e6ec] max-[1390.01px]:p-[25px] max-[1390.01px]:gap-[18px] max-[980.01px]:p-[26px] max-[980.01px]:gap-5 max-[760.01px]:py-[23px] max-[760.01px]:px-5 max-[760.01px]:items-start
-    max-[760.01px]:flex-col`,
+    [border-bottom-color:#e2e6ec] max-[1390.01px]:p-[25px] max-[1390.01px]:gap-[18px] max-[980.01px]:p-[26px] max-[980.01px]:gap-5 @max-[700px]/profile:py-[23px] @max-[700px]/profile:px-5 @max-[700px]/profile:items-start
+    @max-[700px]/profile:flex-col`,
   avatarButton:
     "pf-avatarButton p-0 [font-family:inherit] cursor-pointer [transition:box-shadow_.2s] hover:[box-shadow:0_0_0_4px_#e8f1e1]",
   identityText: `pf-identityText min-w-0 [&_h1]:mx-0 [&_h1]:mt-[6px] [&_h1]:mb-[9px] [&_h1]:[overflow-wrap:anywhere] [&_h1]:text-[clamp(25px,_2vw,_35px)] [&_h1]:font-semibold
-    [&_h1]:tracking-[-1px] [&_h1]:leading-[1.3] max-[980.01px]:[&_h1]:text-[25px] max-[760.01px]:[&_h1]:text-[24px]`,
+    [&_h1]:tracking-[-1px] [&_h1]:leading-[1.3] max-[980.01px]:[&_h1]:text-[25px] @max-[700px]/profile:[&_h1]:text-[24px]`,
   profileColumns:
-    "pf-profileColumns grid grid-cols-[265px_minmax(0,_1fr)] max-[1390.01px]:grid-cols-[230px_minmax(0,_1fr)] max-[980.01px]:grid-cols-[240px_minmax(0,_1fr)] max-[760.01px]:flex max-[760.01px]:flex-col",
+    "pf-profileColumns grid grid-cols-[265px_minmax(0,_1fr)] max-[1390.01px]:grid-cols-[230px_minmax(0,_1fr)] max-[980.01px]:grid-cols-[240px_minmax(0,_1fr)] @max-[700px]/profile:flex @max-[700px]/profile:flex-col",
   sidebar: `pf-sidebar py-7 px-[23px] min-w-0 [border-right-width:1px] [border-right-style:solid] [border-right-color:#e2e6ec] [background:#fff]
-    max-[1390.01px]:py-[25px] max-[1390.01px]:px-5 max-[980.01px]:py-6 max-[980.01px]:px-5 max-[760.01px]:py-6 max-[760.01px]:px-5 max-[760.01px]:gap-[23px] max-[760.01px]:grid
-    max-[760.01px]:grid-cols-[repeat(2,_minmax(0,_1fr))] max-[760.01px]:[order:1] max-[760.01px]:[border-top-width:1px] max-[760.01px]:[border-top-style:solid] max-[760.01px]:[border-top-color:#e2e6ec] max-[760.01px]:[border-right-width:0] max-[760.01px]:[border-right-style:none] max-[760.01px]:[border-right-color:currentColor]
-    max-[480.01px]:gap-[25px] max-[480.01px]:grid-cols-[minmax(0,_1fr)]`,
+    max-[1390.01px]:py-[25px] max-[1390.01px]:px-5 max-[980.01px]:py-6 max-[980.01px]:px-5 @max-[700px]/profile:py-6 @max-[700px]/profile:px-5 @max-[700px]/profile:gap-[23px] @max-[700px]/profile:grid
+    @max-[700px]/profile:grid-cols-[repeat(2,_minmax(0,_1fr))] @max-[700px]/profile:[order:1] @max-[700px]/profile:[border-top-width:1px] @max-[700px]/profile:[border-top-style:solid] @max-[700px]/profile:[border-top-color:#e2e6ec] @max-[700px]/profile:[border-right-width:0] @max-[700px]/profile:[border-right-style:none] @max-[700px]/profile:[border-right-color:currentColor]
+    @max-[480px]/profile:gap-[25px] @max-[480px]/profile:grid-cols-[minmax(0,_1fr)]`,
   sideSection: `pf-sideSection pb-[25px] mb-[25px] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#e2e6ec] [&_.pf-sectionHeading]:gap-[10px] [&_.pf-sectionHeading]:items-center
-    [&_.pf-sectionHeading]:mb-[17px] [&_h2]:text-[14px] [&_h2]:font-semibold [&_h2]:tracking-[-.1px] [&_.pf-sectionHeading_h2]:gap-[7px] [&_.pf-sectionHeading_h2]:text-[14px] [&_.pf-sectionHeading_h2_svg]:w-4 max-[760.01px]:pb-0
-    max-[760.01px]:mb-0 max-[760.01px]:[border-bottom-width:0] max-[760.01px]:[border-bottom-style:none] max-[760.01px]:[border-bottom-color:currentColor] [&_.pf-sectionHeading_h2]:font-[550] [&_.pf-sectionHeading_h2]:tracking-[-.1px]`,
+    [&_.pf-sectionHeading]:mb-[17px] [&_h2]:text-[14px] [&_h2]:font-semibold [&_h2]:tracking-[-.1px] [&_.pf-sectionHeading_h2]:gap-[7px] [&_.pf-sectionHeading_h2]:text-[14px] [&_.pf-sectionHeading_h2_svg]:w-4 @max-[700px]/profile:pb-0
+    @max-[700px]/profile:mb-0 @max-[700px]/profile:[border-bottom-width:0] @max-[700px]/profile:[border-bottom-style:none] @max-[700px]/profile:[border-bottom-color:currentColor] [&_.pf-sectionHeading_h2]:font-[550] [&_.pf-sectionHeading_h2]:tracking-[-.1px]`,
   contactName: `pf-contactName mx-0 mt-0 mb-4 text-[#181818] text-[14px] font-[550] [&_span]:block
     [&_span]:mt-[3px] [&_span]:text-[#686868] [&_span]:text-[12px] [&_span]:font-normal`,
   education: `pf-education gap-[10px] flex items-start [&>div]:min-w-0 [&_h3]:m-0 [&_h3]:[overflow-wrap:anywhere] [&_h3]:text-[#181818]
@@ -170,21 +170,21 @@ export const layout = {
     [&_progress::-webkit-progress-bar]:rounded-[9px] [&_progress::-webkit-progress-bar]:[background:#e2e6ec] [&_progress::-webkit-progress-value]:rounded-[9px] [&_progress::-webkit-progress-value]:[background:#108a00] [&_progress::-moz-progress-bar]:rounded-[9px] [&_progress::-moz-progress-bar]:[background:#108a00] [&_p]:m-0 [&_p]:text-[#5e6775]
     [&_p]:text-[12px] [&_p]:leading-[1.85] [&_ul]:p-0 [&_ul]:mx-0 [&_ul]:mt-[13px] [&_ul]:mb-0 [&_ul]:list-none [&_li+li]:mt-[9px]
     [&_li_button]:p-0 [&_li_button]:[border-width:medium] [&_li_button]:border-none [&_li_button]:border-current [&_li_button]:gap-[7px] [&_li_button]:flex [&_li_button]:w-full [&_li_button]:items-center
-    [&_li_button]:[background:transparent] [&_li_button]:text-[#108a00] [&_li_button]:text-left [&_li_button]:text-[12px] [&_li_button]:cursor-pointer [&_li_button>svg]:ml-auto max-[760.01px]:col-span-full`,
+    [&_li_button]:[background:transparent] [&_li_button]:text-[#108a00] [&_li_button]:text-left [&_li_button]:text-[12px] [&_li_button]:cursor-pointer [&_li_button>svg]:ml-auto @max-[700px]/profile:col-span-full`,
   addMark: `pf-addMark rounded-[50%] border border-solid border-[#e2e6ec] grid w-[15px] h-[15px]
     shrink-0 items-center justify-items-center text-[11px] leading-[1]`,
   sideNote: `pf-sideNote mt-[27px] [&>span]:text-[#686868] [&>span]:text-[10px] [&>span]:font-semibold [&>span]:tracking-[.6px] [&>span]:uppercase [&_p]:mx-0
-    [&_p]:mt-[9px] [&_p]:mb-0 [&_p]:text-[#686868] [&_p]:text-[11px] [&_p]:leading-[1.9] max-[760.01px]:hidden`,
-  mainContent: "pf-mainContent min-w-0 max-[760.01px]:[order:0]",
+    [&_p]:mt-[9px] [&_p]:mb-0 [&_p]:text-[#686868] [&_p]:text-[11px] [&_p]:leading-[1.9] @max-[700px]/profile:hidden`,
+  mainContent: "pf-mainContent min-w-0 @max-[700px]/profile:[order:0]",
   contentSection: `pf-contentSection px-[30px] border-[#e2e6ec] pt-7 pb-[30px] [border-bottom-width:1px] [border-bottom-style:solid] max-[1390.01px]:p-[25px]
-    max-[980.01px]:p-[25px] max-[760.01px]:py-6 max-[760.01px]:px-5`,
+    max-[980.01px]:p-[25px] @max-[700px]/profile:py-6 @max-[700px]/profile:px-5`,
   sectionEyebrow: `pf-sectionEyebrow mx-0 mt-0 mb-2 text-[#686868] text-[10px] font-semibold tracking-[1.2px]
     uppercase`,
   emptySection:
     "pf-emptySection mt-[18px] [&_p]:m-0 [&_p]:max-w-160 [&_p]:text-[#686868] [&_p]:text-[14px] [&_p]:leading-[1.9]",
   portfolioCard: `pf-portfolioCard rounded-[12px] border border-solid border-[#e2e6ec] block w-[min(100%,_355px)] mt-[22px]
     overflow-x-hidden overflow-y-hidden [background:#fff] text-inherit no-underline [transition:border-color_180ms,_box-shadow_180ms] hover:border-[#a1c6a1] hover:[box-shadow:0_5px_20px_#108a000b]
-    max-[760.01px]:w-full max-[760.01px]:max-w-[355px]`,
+    @max-[700px]/profile:w-full @max-[700px]/profile:max-w-[355px]`,
   portfolioArt: `pf-portfolioArt relative grid h-39 overflow-x-hidden overflow-y-hidden items-center justify-items-center
     [background:linear-gradient(120deg,_#f0f3f7_0%,_#f9fafb_68%,_#eef1f5_100%)] after:rounded-[50%] after:border after:border-solid after:border-[#d9dfe7] after:absolute after:right-[-10px] after:bottom-[-42px]
     after:w-[125px] after:h-[125px] after:[box-shadow:0_0_0_16px_#f3f5f8,_0_0_0_17px_#e0e5ec] after:content-['']`,
@@ -205,9 +205,9 @@ export const layout = {
     "pf-workspaceGrid gap-6 grid grid-cols-[minmax(0,_1fr)_260px] [align-items:start] max-[1390.01px]:gap-[19px] max-[1390.01px]:grid-cols-[minmax(0,_1fr)_225px] max-[1150.01px]:grid-cols-[minmax(0,_1fr)]",
   profileSummary: `pf-profileSummary py-[15px] px-[30px] flex flex-wrap items-center gap-y-3 gap-x-6
     [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#e2e6ec] [background:#fff] text-[#444444] text-[11px] [&>span]:gap-[7px] [&>span]:inline-flex
-    [&>span]:items-center [&_svg]:text-[#6b7280] max-[760.01px]:py-[15px] max-[760.01px]:px-5 max-[760.01px]:gap-y-[11px] max-[760.01px]:gap-x-[17px]`,
-  rightRail: `pf-rightRail gap-[19px] grid min-w-0 max-[1150.01px]:grid-cols-[1fr_1fr] max-[1150.01px]:[&>:first-child]:[grid-row:1_/_3] max-[1150.01px]:[&>:first-child]:max-w-full max-[760.01px]:grid-cols-[minmax(0,_1fr)]
-    max-[760.01px]:[&>:first-child]:[grid-row:auto]`,
+    [&>span]:items-center [&_svg]:text-[#6b7280] @max-[700px]/profile:py-[15px] @max-[700px]/profile:px-5 @max-[700px]/profile:gap-y-[11px] @max-[700px]/profile:gap-x-[17px]`,
+  rightRail: `pf-rightRail gap-[19px] grid min-w-0 max-[1150.01px]:grid-cols-[1fr_1fr] max-[1150.01px]:[&>:first-child]:[grid-row:1_/_3] max-[1150.01px]:[&>:first-child]:max-w-full @max-[700px]/profile-page:grid-cols-[minmax(0,_1fr)]
+    @max-[700px]/profile-page:[&>:first-child]:[grid-row:auto]`,
   tipCard: `pf-tipCard p-[23px] rounded-[15px] border border-solid border-[#e2e6ec] [background:#fff] [&_h2]:m-0
     [&_h2]:text-[#181818] [&_h2]:text-[17px] [&_h2]:font-[550] [&_h2]:leading-[1.5] [&>p:not(.pf-tipEyebrow)]:mx-0 [&>p:not(.pf-tipEyebrow)]:mt-3 [&>p:not(.pf-tipEyebrow)]:mb-[19px] [&>p:not(.pf-tipEyebrow)]:text-[#686868]
     [&>p:not(.pf-tipEyebrow)]:text-[13px] [&>p:not(.pf-tipEyebrow)]:leading-[1.85] [&>button]:p-0 [&>button]:border-0 [&>button]:border-none [&>button]:border-current [&>button]:gap-[10px] [&>button]:inline-flex

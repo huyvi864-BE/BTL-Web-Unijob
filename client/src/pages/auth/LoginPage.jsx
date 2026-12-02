@@ -176,6 +176,15 @@ export default function LoginPage() {
               {errors.password.message}
             </p>
           )}
+
+          <div className={loginClasses.passwordHelp}>
+            <button
+              type="button"
+              className={loginClasses.forgotPassword}
+            >
+              Quên mật khẩu?
+            </button>
+          </div>
         </div>
 
         {message && (

@@ -1,93 +1,437 @@
-# Unijob — Nền tảng Kết nối Việc làm Bán thời gian & Thực tập cho Sinh viên
+# UniJob — Việc làm và thực tập cho sinh viên
 
-**BTL-Web-Unijob** là ứng dụng Web Fullstack được thiết kế theo kiến trúc **Client–Server phân tách (Decoupled Architecture)**, hỗ trợ sinh viên tìm kiếm cơ hội thực tập, việc làm bán thời gian (part-time) và giúp doanh nghiệp quản lý quy trình tuyển dụng trực tuyến.
+UniJob là dự án web fullstack giúp sinh viên xây dựng hồ sơ, tìm việc làm và thực tập; đồng thời hỗ trợ doanh nghiệp giới thiệu thông tin và quản lý tin tuyển dụng. Dự án được thực hiện theo nhóm 3 thành viên, tách riêng frontend React và backend Express, sử dụng MongoDB để lưu dữ liệu.
 
----
+Repository: [huyvi864-BE/BTL-Web-Unijob](https://github.com/huyvi864-BE/BTL-Web-Unijob).
 
-## 1. Kiến trúc Kỹ thuật & Công nghệ (Tech Stack)
 
-- **Môi trường thực thi (Runtime Environment):** **Node.js 24 LTS**
-- **Frontend (Single Page Application):** React (khởi tạo qua Vite), React Router (Client-side Routing), Tailwind CSS, Lucide React, React Hook Form & Sonner.
-- **Quản lý Trạng thái (State Management) & Giao tiếp API:** React Context API (`AuthContext` quản lý phiên xác thực toàn cục), Zustand (`useJobStore`, `useApplicationStore` quản lý state nghiệp vụ) kết hợp Axios Interceptors.
-- **Backend (RESTful API Server):** Node.js & Express.js, kiến trúc phân tầng `Routes -> Validators -> Controllers -> Models`, tích hợp Middleware xử lý lỗi tập trung (`errorMiddleware`).
-- **Cơ sở dữ liệu (Database & ODM):** MongoDB Atlas & Mongoose (4 Collections liên kết qua khóa ngoại `ObjectId`).
-- **Bảo mật & Triển khai (Security & Cloud Deployment):** Mã hóa mật khẩu một chiều bằng `bcrypt`, xác thực và phân quyền dựa trên vai trò (**RBAC — Role-Based Access Control**) thông qua **JWT (JSON Web Token)**; dự kiến triển khai trên **Vercel** (Frontend) và **Render** (Backend).
+## Mục lục
 
----
+- [1. Chức năng và phân công](#1-chức-năng-và-phân-công)
+- [2. Công nghệ và yêu cầu](#2-công-nghệ-và-yêu-cầu)
+- [3. Cài đặt và chạy trên máy](#3-cài-đặt-và-chạy-trên-máy)
+- [4. Cấu hình MongoDB và biến môi trường](#4-cấu-hình-mongodb-và-biến-môi-trường)
+- [5. Cấu trúc dự án](#5-cấu-trúc-dự-án)
+- [6. Các trang và phân quyền](#6-các-trang-và-phân-quyền)
+- [7. API và dữ liệu](#7-api-và-dữ-liệu)
+- [8. Kiểm tra bằng Thunder Client](#8-kiểm-tra-bằng-thunder-client)
+- [9. Kiểm tra giao diện và bản build](#9-kiểm-tra-giao-diện-và-bản-build)
+- [10. Quy trình Git cho nhóm](#10-quy-trình-git-cho-nhóm)
+- [11. Chuẩn bị triển khai](#11-chuẩn-bị-triển-khai)
+- [12. Lỗi thường gặp](#12-lỗi-thường-gặp)
+- [13. Hạng mục tiếp theo và tài liệu](#13-hạng-mục-tiếp-theo-và-tài-liệu)
 
-## 2. Hướng dẫn Khởi chạy Môi trường Cục bộ (Local Development)
+## 1. Chức năng và phân công
 
-Dự án sử dụng **Node.js 24 LTS** và lệnh `npm ci` để đảm bảo cài đặt chính xác phiên bản thư viện từ `package-lock.json` (Deterministic Installation).
+| Thành viên        | Phụ trách                    | Phạm vi                                                                                                                                       |
+| ----------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vi Quang Huy (Trưởng nhóm) | Cấu hình, tài khoản và hồ sơ | Source chung, Git/GitHub, README, layout, đăng ký/đăng nhập, JWT, phân quyền, hồ sơ sinh viên/doanh nghiệp, ảnh đại diện; phối hợp triển khai |
+| Hoàng Quang Nhật              | Việc làm và tìm kiếm         | Model và API jobs, danh sách/chi tiết việc làm, tìm kiếm/bộ lọc, thêm/sửa/xóa tin, quản lý tin theo nhà tuyển dụng                            |
+| Vũ Hoàng Bách               | Ứng tuyển và thống kê        | Model/API applications, nộp CV, danh sách đã ứng tuyển, duyệt ứng viên, trạng thái đơn, chống nộp trùng và thống kê                           |
 
-Sau khi `git clone` kho mã nguồn về máy, hãy mở **hai cửa sổ Terminal (PowerShell)** tại thư mục gốc của dự án (`BTL-Web-Unijob`) và thực thi độc lập từng khối lệnh sau:
+### Trạng thái chức năng trong source
 
-### Terminal 1: Khởi chạy Máy chủ Backend (`server`)
+| Nhóm               | Nội dung                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| Tài khoản          | Đăng ký hai vai trò; đăng nhập bằng email/mật khẩu; đăng xuất                                          |
+| Xác thực           | Hash mật khẩu bcrypt, JWT, khôi phục phiên khi F5, bảo vệ trang và API tài khoản/hồ sơ theo vai trò    |
+| Hồ sơ sinh viên    | Giới thiệu, học vấn, kỹ năng, ngôn ngữ, chứng chỉ, lịch sử làm việc, trải nghiệm và liên kết portfolio |
+| Hồ sơ doanh nghiệp | Tên, lĩnh vực, quy mô, địa chỉ, website, giới thiệu và thông tin liên hệ                               |
+| Ảnh đại diện       | Chọn ảnh, cắt, phóng to/thu nhỏ, xoay, lưu và xóa ảnh                                                  |
+| Giao diện hồ sơ    | Sidebar thu gọn, account menu, breadcrumb, chỉnh sửa theo từng mục và xem hồ sơ chi tiết               |
+| Việc làm           | Danh sách, chi tiết, tìm kiếm, phân trang và quản lý tin                                               |
+| Ứng tuyển          | Nộp CV, quản lý đơn, duyệt ứng viên và thống kê                                                        |
+
+## 2. Công nghệ và yêu cầu
+
+| Thành phần                   | Công nghệ                                       |
+| ---------------------------- | ----------------------------------------------- |
+| Môi trường chạy              | Node.js 24, npm                                 |
+| Frontend                     | React 19, Vite 8, React Router 8                |
+| Giao diện                    | Tailwind CSS 4, Lucide React, React Icons       |
+| Form và thông báo            | React Hook Form, Sonner                         |
+| Trạng thái và HTTP           | React Context, Zustand 5, Axios                 |
+| Backend                      | Express 5, JavaScript ES Modules                |
+| Cơ sở dữ liệu                | MongoDB, Mongoose 9                             |
+| Xác thực và kiểm tra dữ liệu | bcrypt, jwt, Zod, express-rate-limit |
+| Kiểm tra code frontend       | Oxlint                                          |
+
+Phiên bản dependency cụ thể nằm trong `client/package.json`, `server/package.json` và các file `package-lock.json` tương ứng. Dùng `npm ci` để cài theo lockfile của nhóm.
+
+Cần chuẩn bị Git, Node.js 24, VS Code và MongoDB Atlas hoặc MongoDB chạy cục bộ. Thunder Client dùng để kiểm tra API trong VS Code.
+
+Kiểm tra môi trường trong terminal:
 
 ```powershell
-Set-Location server
-npm.cmd ci
-if (-not (Test-Path -LiteralPath '.env')) {
-  Copy-Item .env.example .env
+node --version
+npm.cmd --version
+git --version
+```
+
+Các lệnh bên dưới dành cho PowerShell trên Windows. Trên macOS/Linux, dùng `npm` thay `npm.cmd` và lệnh sao chép file tương ứng.
+
+## 3. Cài đặt và chạy trên máy
+
+### 3.1. Lấy source
+
+Nếu chưa có repository trên máy:
+
+```powershell
+git clone https://github.com/huyvi864-BE/BTL-Web-Unijob.git
+cd BTL-Web-Unijob
+code .
+```
+
+Nếu đã có source, mở thư mục hiện tại trong VS Code và kiểm tra `git status` trước khi cập nhật. Không clone đè hoặc xóa các thay đổi đang làm.
+
+### 3.2. Cài dependency và tạo file cấu hình
+
+Chạy từ thư mục gốc `BTL-Web-Unijob`:
+
+```powershell
+npm.cmd --prefix server ci
+npm.cmd --prefix client ci
+
+if (-not (Test-Path server/.env)) {
+    Copy-Item server/.env.example server/.env
+}
+if (-not (Test-Path client/.env)) {
+    Copy-Item client/.env.example client/.env
 }
 ```
 
-**Trước khi chạy backend**, mở `server/.env` và điền:
+Mở `server/.env`, điền `MONGODB_URI` và `JWT_SECRET` theo mục 4. File mẫu để trống hai giá trị này; chỉ sao chép file mẫu chưa đủ để backend chạy.
 
-- `MONGODB_URI`: chuỗi kết nối MongoDB thật của nhóm, trỏ đến database `unijob`.
-- `JWT_SECRET`: khóa ngẫu nhiên dài tối thiểu 32 ký tự, dùng để ký JWT.
-- `CLIENT_ORIGIN=http://localhost:5173` và `PORT=5000` cho môi trường cục bộ.
+Repository có hai package riêng. Không chạy `npm ci` trực tiếp ở thư mục gốc mà không chỉ định `--prefix`, vì thư mục gốc không có bộ `package.json`/`package-lock.json` chung.
 
-File `.env.example` để trống hai giá trị bắt buộc; chỉ sao chép file rồi chạy ngay sẽ khiến backend dừng.
+### 3.3. Chạy backend — terminal thứ nhất
 
-Sau khi lưu `.env`, chạy trong Terminal đang ở thư mục `server`:
+Mở terminal mới tại thư mục gốc:
 
 ```powershell
+cd server
 npm.cmd run dev
 ```
 
-### Terminal 2: Khởi chạy Giao diện Frontend (`client`)
+Backend đọc `server/.env`, kết nối MongoDB, khởi tạo index của tài khoản/hồ sơ rồi mới lắng nghe tại `http://localhost:5000`. Khi sửa file, Node tự khởi động lại nhờ `--watch`.
+
+### 3.4. Chạy frontend — terminal thứ hai
+
+Mở một terminal khác tại thư mục gốc:
 
 ```powershell
-Set-Location client
-npm.cmd ci
-if (-not (Test-Path -LiteralPath '.env')) {
-  Copy-Item .env.example .env
+cd client
+npm.cmd run dev
+```
+
+Truy cập `http://localhost:5173`. Giữ cả hai terminal chạy; dừng bằng `Ctrl+C`.
+
+Kiểm tra backend bằng Thunder Client với `GET http://localhost:5000/api/health`. Khi hoạt động bình thường, response là:
+
+```json
+{
+  "status": "ok",
+  "database": "connected"
 }
-npm.cmd run dev
 ```
 
----
+Không có tài khoản demo được tạo tự động. Đăng ký tài khoản sinh viên và nhà tuyển dụng để kiểm tra từng luồng.
 
-## 3. Địa chỉ Kiểm tra Hệ thống (Verification Endpoints)
+## 4. Cấu hình MongoDB và biến môi trường
 
-Khi cả hai tiến trình Development Server đang hoạt động, hệ thống có thể được truy cập và kiểm thử tại các địa chỉ sau:
+### 4.1. Tạo kết nối MongoDB Atlas
 
-| Thành phần Hệ thống             | Địa chỉ Truy cập (URL)                                               | Mô tả Kỹ thuật                                                                               |
-| :------------------------------ | :------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- |
-| **Ứng dụng Web (Frontend SPA)** | [http://localhost:5173](http://localhost:5173)                       | Giao diện người dùng React/Vite với 9 định tuyến màn hình (Routes)                           |
-| **API Health Check**            | [http://localhost:5000/api/health](http://localhost:5000/api/health) | Endpoint giám sát trạng thái vận hành của Express Server và kết nối CSDL                     |
-| **Auth Router**                 | `http://localhost:5000/api/auth`                                     | Đăng ký (`POST /register`) và đăng nhập, cấp JWT (`POST /login`)                             |
-| **Users & Profiles Router**     | `http://localhost:5000/api/users`                                    | `GET/PATCH /me`, CRUD hồ sơ sinh viên và doanh nghiệp; xem [API hồ sơ](docs/api/profiles.md) |
-| **Jobs Router**                 | `http://localhost:5000/api/jobs`                                     | Định tuyến CRUD tin tuyển dụng và truy vấn lọc công việc đa điều kiện                        |
-| **Applications Router**         | `http://localhost:5000/api/applications`                             | Định tuyến nộp hồ sơ ứng tuyển, xét duyệt trạng thái và thống kê dữ liệu                     |
+Được triển khai trong nhóm đến từng thành viên.
 
----
+### 4.2. Backend — `server/.env`
 
-## 4. Phân công Nhiệm vụ theo Chức năng Dọc (Fullstack Feature Ownership)
+```dotenv
+PORT=5000
+CLIENT_ORIGIN=http://localhost:5173
+MONGODB_URI=mongodb+srv://<db_user>:<db_password>@<cluster-host>/unijob?retryWrites=true&w=majority
+JWT_SECRET=<chuoi-ngau-nhien-it-nhat-32-ky-tu>
+```
 
-Nhóm áp dụng mô hình phân công theo chiều dọc (**Giao diện UI $\rightarrow$ RESTful API $\rightarrow$ MongoDB Schema**), đảm bảo mỗi thành viên làm chủ trọn vẹn luồng dữ liệu và các thao tác CRUD trên nhánh chức năng của mình:
+| Biến            | Ý nghĩa                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| `PORT`          | Cổng backend; mặc định `5000`                                                               |
+| `CLIENT_ORIGIN` | Origin frontend được CORS cho phép; phải khớp giao thức, host và cổng, không thêm đường dẫn |
+| `MONGODB_URI`   | Connection string có tên database; bắt buộc                                                 |
+| `JWT_SECRET`    | Khóa ký/xác minh JWT, tối thiểu 32 ký tự; bắt buộc                                          |
 
-| Thành viên            | Chức năng Phụ trách                                 | Hạng mục Giao diện (Frontend)                                                                                                                                                                                                                                                                                                                                                                                                                | Hạng mục Hệ thống & CSDL (Backend & DevOps)                                                                                                                                                                                                                                                                                                                                   |
-| :-------------------- | :-------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TV1 (Trưởng nhóm)** | **Quản lý Người dùng, Phân quyền & Cấu hình Dự án** | - Kiến trúc Layout dùng chung (`AppLayout`, `Sidebar`, `Header`, `Footer`) và cấu hình định tuyến tổng (`App.jsx`)<br>- Xây dựng trang Đăng nhập (`LoginPage`) và Đăng ký (`RegisterPage`)<br>- Thiết lập `AuthContext` và `ProtectedRoute` để kiểm soát truy cập theo vai trò (`student` / `employer`)<br>- Giao diện quản lý Hồ sơ Sinh viên & Doanh nghiệp                                                                                | - Khởi tạo cấu trúc mã nguồn (Boilerplate), thiết lập quy chuẩn Git/GitHub và biên soạn tài liệu `README.md`<br>- Thiết kế Collection `Users` (kèm `StudentProfiles`), xây dựng REST API `/api/auth` và `/api/users`<br>- **Phần nâng cao:** Tích hợp mã hóa mật khẩu `bcrypt`, xác thực & phân quyền bằng `JWT`, phụ trách triển khai (Deploy) hệ thống lên Vercel và Render |
-| **TV2**               | **Quản lý Tin tuyển dụng & Tìm kiếm**               | - Xây dựng Trang Chủ (`JobListPage`) hiển thị danh sách việc làm dạng thẻ (`JobCard`)<br>- Phát triển Trang Chi tiết việc làm (`JobDetailPage`)<br>- Xây dựng Dashboard Quản lý tin đăng (`EmployerJobDashboard` — Thêm/Sửa/Xóa tin dành cho Nhà tuyển dụng)<br>- Tích hợp thanh công cụ tìm kiếm và bộ lọc việc làm (`JobFilterBar`) kết hợp quản lý state qua Zustand (`useJobStore`)                                                      | - Thiết kế Collection `Jobs` liên kết khóa ngoại với Nhà tuyển dụng<br>- Xây dựng tầng kiểm tra tính hợp lệ của dữ liệu đầu vào (`jobValidator`)<br>- Phát triển REST API `/api/jobs` hỗ trợ đầy đủ các phương thức CRUD<br>- Xây dựng thuật toán truy vấn và lọc công việc động theo từ khóa, ngành nghề và địa điểm                                                         |
-| **TV3**               | **Quản lý Ứng tuyển & Thống kê**                    | - Xây dựng luồng nghiệp vụ nộp hồ sơ ứng tuyển (CV) cho Sinh viên<br>- Phát triển trang "Việc làm đã ứng tuyển" (`StudentApplicationsPage`) giúp Sinh viên theo dõi kết quả và rút đơn<br>- Phát triển trang "Duyệt ứng viên" (`ApplicantReviewPage` — Thêm/Sửa/Xóa trạng thái đơn dành cho Nhà tuyển dụng)<br>- Tích hợp bảng thống kê trực quan (tổng số lượng đơn đã nhận, phân loại theo trạng thái) qua Zustand (`useApplicationStore`) | - Thiết kế Collection `Applications` liên kết giữa Sinh viên (`User`) và Tin tuyển dụng (`Job`)<br>- Phát triển REST API `/api/applications` đáp ứng đầy đủ các thao tác CRUD<br>- Xử lý ràng buộc toàn vẹn nghiệp vụ (Business Logic): Chặn một sinh viên nộp đơn trùng lặp 2 lần cho cùng một công việc<br>- Xây dựng API tổng hợp số liệu thống kê đơn ứng tuyển           |
+Tạo khóa ngẫu nhiên bằng terminal rồi tự điền vào `server/.env`:
 
----
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
 
-## 5. Trạng thái Khởi tạo & Quy chuẩn Môi trường (Current Project Status)
+Thay đổi `JWT_SECRET` làm token đã cấp bằng khóa cũ không còn hợp lệ. Không dùng nguyên chuỗi minh họa trong README làm khóa.
 
-- **Kiến trúc Khung (Scaffold & Routing):** Đã thiết lập **9 định tuyến giao diện** và **4 Router API** trên Backend (`/api/auth`, `/api/users`, `/api/jobs`, `/api/applications`). Đăng ký, đăng nhập, khôi phục phiên và quản lý hồ sơ sinh viên/doanh nghiệp đã có chức năng; các phần nghiệp vụ còn lại tiếp tục được hoàn thiện theo phân công.
-- **Chuẩn phản hồi Endpoint chờ triển khai:** Các nhánh Router hoặc Controller đang trong quá trình phát triển được cấu hình trả về mã trạng thái chuẩn **HTTP `501 Not Implemented`** để phân biệt rõ với lỗi đường dẫn (`404 Not Found`) hoặc lỗi máy chủ (`500 Internal Server Error`).
-- **Kết nối CSDL:** Backend chỉ bắt đầu lắng nghe sau khi cấu hình hợp lệ và kết nối MongoDB thành công. Nếu thiếu `MONGODB_URI`, `JWT_SECRET` ngắn hơn 32 ký tự hoặc kết nối thất bại, backend sẽ dừng. Sau khi khởi động, `/api/health` trả về `database: connected` khi CSDL đang kết nối.
-- **Cô lập Biến Môi trường (Environment Isolation):** Kho lưu trữ Git chỉ lưu giữ tệp cấu hình mẫu `.env.example` nhằm bảo mật thông tin nhạy cảm. Các thông số thực tế (như `MONGODB_URI`, `JWT_SECRET`) được lưu trữ cục bộ trong tệp `.env` trên máy cá nhân của từng thành viên và đã được loại trừ khỏi lịch sử Git thông qua `.gitignore`.
+### 4.3. Frontend — `client/.env`
+
+```dotenv
+VITE_API_URL=http://localhost:5000/api
+```
+
+không đặt `MONGODB_URI`, mật khẩu database hay `JWT_SECRET` trong file cấu hình frontend. Khởi động lại Vite sau khi sửa `.env`; khi triển khai cần build lại.
+
+### 4.4. Chia sẻ cấu hình trong nhóm
+
+- Commit `.env.example` để mọi người biết các biến cần tạo.
+- Mỗi người tự tạo `client/.env` và `server/.env` trên máy; chia sẻ thông tin kết nối cần thiết qua kênh riêng.
+- `.gitignore` loại bỏ `.env`, `node_modules`, bản build và log. Vẫn commit hai file `package-lock.json`.
+- Kiểm tra trước khi commit:
+
+```powershell
+git check-ignore client/.env server/.env
+git ls-files -- client/.env server/.env
+```
+
+Lệnh đầu cần hiển thị hai file bị bỏ qua; lệnh thứ hai cần không có kết quả. `.gitignore` không tự gỡ một file đã được Git theo dõi trước đó.
+
+## 5. Cấu trúc dự án
+
+Sơ đồ dưới đây thể hiện các thư mục và file chính:
+
+```text
+BTL-Web-Unijob/
+├── .gitignore
+├── README.md
+├── docs/
+│   └── api/
+│       ├── auth-users.md
+│       └── profiles.md
+├── server/
+│   ├── .env.example
+│   ├── package.json
+│   ├── package-lock.json
+│   └── src/
+│       ├── app.js                  # CORS, JSON parser, mount routes, xử lý lỗi
+│       ├── server.js               # Đọc env, kết nối DB, khởi động server
+│       ├── config/db.js
+│       ├── controllers/            # Auth, tài khoản, hồ sơ, avatar, việc làm
+│       ├── middlewares/            # JWT, vai trò, lỗi tập trung
+│       ├── models/                 # User, StudentProfile, Job
+│       ├── routes/                 # auth, users, jobs, applications
+│       └── validators/             # Zod và kiểm tra dữ liệu nghiệp vụ
+└── client/
+    ├── .env.example
+    ├── index.html
+    ├── vite.config.js
+    ├── package.json
+    ├── package-lock.json
+    └── src/
+        ├── App.jsx                 # Khai báo route
+        ├── main.jsx                # Điểm khởi tạo React
+        ├── index.css               # Tailwind và style toàn cục
+        ├── api/                    # axiosClient.js, userApi.js
+        ├── assets/                 # Ảnh và tài nguyên giao diện
+        ├── components/
+        │   ├── auth/               # Form layout, carousel, ProtectedRoute
+        │   ├── common/             # Avatar, Logo
+        │   ├── home/               # Thành phần trang chủ
+        │   ├── jobs/               # Thẻ việc làm, bộ lọc, form tin
+        │   ├── layout/             # Sidebar, account menu, breadcrumb, layout
+        │   └── profile/            # Dialog, input, ảnh và các nhóm form hồ sơ
+        ├── constants/profile.js
+        ├── context/                # AuthContext.jsx, useAuth.js
+        ├── hooks/useProfile.js     # Tải, lưu, xóa dữ liệu hồ sơ
+        ├── pages/
+        │   ├── auth/
+        │   ├── home/
+        │   ├── jobs/
+        │   ├── profile/ProfilePage.jsx
+        │   └── applications/
+        ├── store/jobStore.js
+        └── utils/profile.js
+```
+
+Frontend dùng Tailwind; các nhóm class tái sử dụng được gom trong `styles.js` của từng nhóm component. `ProfilePage` lắp ghép giao diện; logic dữ liệu nằm trong `useProfile`, các form/modal nằm trong `components/profile`.
+
+## 6. Các trang và phân quyền
+
+| Đường dẫn                          | Nội dung                             | Truy cập                                                |
+| ---------------------------------- | ------------------------------------ | ------------------------------------------------------- |
+| `/`                                | Trang chủ / tìm việc                 | Công khai; giao diện thay đổi theo trạng thái đăng nhập |
+| `/login`                           | Đăng nhập                            | Công khai                                               |
+| `/register`                        | Đăng ký                              | Công khai                                               |
+| `/jobs/:id`                        | Chi tiết việc làm                    | Công khai                                               |
+| `/student/profile`                 | Hồ sơ sinh viên                      | `student`                                               |
+| `/student/applications`            | Việc làm đã ứng tuyển — trang khung  | `student`                                               |
+| `/employer/profile`                | Hồ sơ doanh nghiệp                   | `employer`                                              |
+| `/employer/jobs`                   | Quản lý tin tuyển dụng               | `employer`                                              |
+| `/employer/jobs/:jobId/applicants` | Duyệt ứng viên của tin — trang khung | `employer`                                              |
+
+
+## 7. API và dữ liệu
+
+Base URL cục bộ: `http://localhost:5000/api`.
+
+### 7.1. Auth, tài khoản và hồ sơ
+
+| Method                     | Endpoint                    | Quyền / kết quả chính                            |
+| -------------------------- | --------------------------- | ------------------------------------------------ |
+| GET                        | `/health`                   | Công khai; trạng thái server/database            |
+| POST                       | `/auth/register`            | Công khai; tạo tài khoản, trả `{ user }`         |
+| POST                       | `/auth/login`               | Công khai; trả `{ user, accessToken }`           |
+| GET                        | `/users/me`                 | Đã đăng nhập; tài khoản hiện tại                 |
+| PATCH                      | `/users/me`                 | Đã đăng nhập; sửa `name`, `phone`                |
+| PUT / DELETE               | `/users/me/avatar`          | Đã đăng nhập; lưu/xóa ảnh đại diện               |
+| GET / PUT / PATCH / DELETE | `/users/me/student-profile` | `student`; đọc/tạo hoặc thay/cập nhật/xóa hồ sơ  |
+| GET / PUT / PATCH / DELETE | `/users/me/company-profile` | `employer`; đọc/tạo hoặc thay/cập nhật/xóa hồ sơ |
+
+- Mật khẩu tối thiểu 8 ký tự, tối đa 72 byte UTF-8; được hash bằng bcrypt trước khi lưu.
+- JWT có thời hạn 1 giờ. Frontend lưu token trong `sessionStorage` với key `unijob.accessToken`, gửi qua header `Authorization: Bearer <accessToken>`, và gọi `/users/me` để khôi phục phiên khi F5.
+- Đây là lưu phiên trong tab, không phải chức năng ghi nhớ đăng nhập lâu dài. Token hết hạn cần đăng nhập lại; chưa có cơ chế refresh token.
+- Đăng ký thành công chuyển sang trang đăng nhập; API đăng ký không trả token. Đăng xuất hiện xóa phiên phía frontend, chưa có API thu hồi token riêng.
+- Đăng nhập và đăng ký dùng chung giới hạn 30 request/15 phút theo IP.
+- `PUT` thay toàn bộ hồ sơ; trường tùy chọn bỏ qua trở về mặc định. `PATCH` sửa từng trường. Xóa hồ sơ chi tiết không xóa tài khoản hoặc ảnh đại diện.
+- Ảnh chọn từ máy hỗ trợ JPG/PNG/WebP tối đa 5 MB; giao diện xử lý thành JPEG 512 × 512, tối đa 200 KB trước khi gửi. Backend lưu Data URL trong tài khoản.
+
+Chi tiết payload và các trường hồ sơ: [Auth API](docs/api/auth-users.md), [API hồ sơ](docs/api/profiles.md).
+
+### 7.2. Việc làm và ứng tuyển
+
+Các route jobs hiện có:
+
+| Method | Endpoint            | Nội dung                         |
+| ------ | ------------------- | -------------------------------- |
+| GET    | `/jobs`             | Danh sách, bộ lọc và phân trang  |
+| GET    | `/jobs/:id`         | Chi tiết tin                     |
+| GET    | `/jobs/employer/me` | Danh sách tin của nhà tuyển dụng |
+| POST   | `/jobs`             | Tạo tin                          |
+| PUT    | `/jobs/:id`         | Cập nhật tin                     |
+| DELETE | `/jobs/:id`         | Xóa tin                          |
+
+Danh sách hỗ trợ `keyword`, `category`, `location`, `jobType`, `page`, `limit`; mặc định `page=1`, `limit=9`. Response danh sách dùng `{ success, data, pagination }`.
+
+
+### 7.3. Dữ liệu và lỗi API
+
+| Collection / nơi lưu     | Nội dung                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `users`                  | Tài khoản, hash mật khẩu, vai trò, liên hệ, ảnh đại diện; hồ sơ doanh nghiệp nằm trong `companyProfile` |
+| `studentProfiles`        | Hồ sơ sinh viên, liên kết `user` đến `users._id`; mỗi tài khoản có một hồ sơ                            |
+| `jobs`                   | Tin tuyển dụng, liên kết `employer` đến `users._id`                                                     |
+| `applications` — dự kiến | Đơn ứng tuyển, liên kết sinh viên và tin tuyển dụng; chưa có model trong source hiện tại                |
+
+MongoDB tạo collection/index theo model và các thao tác ghi; database mới có thể chưa hiển thị đầy đủ collection khi chưa có dữ liệu.
+
+Auth và hồ sơ dùng lỗi dạng:
+
+```json
+{
+  "error": {
+    "code": "AUTH_REQUIRED",
+    "message": "Bạn cần đăng nhập."
+  }
+}
+```
+
+Các mã HTTP cần chú ý: `400` dữ liệu sai, `401` thiếu/sai/hết hạn token, `403` sai quyền, `404` không tìm thấy, `409` trùng dữ liệu, `413` body quá lớn, `429` quá giới hạn, `500` lỗi server và `501` chức năng chưa triển khai. Một số response jobs hiện dùng `{ success, message }`; cần đọc đúng định dạng của từng phân hệ.
+
+## 8. Kiểm tra bằng Thunder Client
+
+### 8.1. Tạo environment
+
+Trong Thunder Client, tạo environment với các biến:
+
+| Biến            | Giá trị                                    |
+| --------------- | ------------------------------------------ |
+| `baseUrl`       | `http://localhost:5000/api`                |
+| `studentToken`  | Token lấy sau khi đăng nhập sinh viên      |
+| `employerToken` | Token lấy sau khi đăng nhập nhà tuyển dụng |
+
+Với request có JSON body, chọn **Body → JSON** và dùng `Content-Type: application/json`. Các API cần đăng nhập phải thêm **Auth → Bearer**, chọn token đúng vai trò. Không gửi mật khẩu trong Query Params.
+
+### 8.2. Đăng ký và đăng nhập
+
+`POST {{baseUrl}}/auth/register`:
+
+```json
+{
+  "name": "Nguyễn An",
+  "email": "student.demo@example.com",
+  "password": "UniJobDemo2026!",
+  "role": "student"
+}
+```
+
+Kết quả mong đợi: `201`, có `user` và không có mật khẩu/hash trong response. Đây là dữ liệu tự tạo để kiểm tra, không phải tài khoản có sẵn. Để tạo nhà tuyển dụng, dùng email khác và `role: "employer"`.
+
+`POST {{baseUrl}}/auth/login`:
+
+```json
+{
+  "email": "student.demo@example.com",
+  "password": "UniJobDemo2026!"
+}
+```
+
+Kết quả mong đợi: `200`, có `user` và `accessToken`. Sao chép `accessToken` vào biến token phù hợp, rồi gửi `GET {{baseUrl}}/users/me` để kiểm tra.
+
+### 8.3. Các tình huống cần kiểm tra
+
+| Tình huống                                              | Kết quả mong đợi                     |
+| ------------------------------------------------------- | ------------------------------------ |
+| Đăng ký lại email đã dùng                               | `409`                                |
+| Đăng nhập sai mật khẩu                                  | `401`                                |
+| Gửi thiếu trường hoặc gửi thêm trường ngoài schema auth | `400`                                |
+| Gọi `/users/me` không có token hoặc token sai           | `401`                                |
+| Dùng token sinh viên gọi company-profile hoặc ngược lại | `403`                                |
+| GET hồ sơ bằng tài khoản mới chưa có hồ sơ              | `200`, `profile: null`               |
+| Lưu/sửa hồ sơ, GET lại và F5 giao diện                  | Dữ liệu đã lưu vẫn còn               |
+| Xóa hồ sơ chi tiết                                      | `204`; tài khoản vẫn đăng nhập được  |
+| Lưu và xóa ảnh đại diện                                 | Ảnh đổi đúng ở hồ sơ và account menu |
+
+
+## 9. Kiểm tra giao diện và bản build
+
+Từ thư mục `client`:
+
+```powershell
+npm.cmd run lint
+npm.cmd run build
+npm.cmd run preview
+```
+
+`build` tạo `client/dist`; `preview` xem bản build cục bộ tại URL Vite in ra trong terminal. Nếu kiểm tra API qua preview, đặt `CLIENT_ORIGIN` khớp origin preview rồi khởi động lại backend; khi trở về dev cần đổi lại.
+
+Trước khi mở pull request, kiểm tra:
+
+- Đăng ký và đăng nhập được cả hai vai trò; sai dữ liệu có thông báo phù hợp.
+- Đã đăng nhập rồi F5 vẫn khôi phục phiên; đăng xuất không mở được trang được bảo vệ.
+- Đổi từ tài khoản A sang B không hiển thị hồ sơ hoặc tin của A.
+- Nút bút mở đúng nhóm thông tin; hủy không lưu, lưu xong tải lại vẫn còn dữ liệu.
+- Upload/cắt/xóa ảnh cập nhật đúng trên các vị trí hiển thị.
+- Sidebar, account menu, breadcrumb, liên kết và bố cục hoạt động trên desktop và màn hình nhỏ.
+- Các trang công khai vẫn mở được khi việc khôi phục phiên gặp lỗi dịch vụ.
+- Không có lỗi mới trong terminal hoặc Console; phân biệt chức năng đang phát triển với lỗi phát sinh.
+
+
+
+
+## 11. Chuẩn bị triển khai
+
+Hướng dự kiến: frontend trên Vercel, backend trên Render, dữ liệu trên MongoDB Atlas. Repository chưa có URL triển khai được ghi nhận trong README; cấu hình dưới đây là các giá trị cần chuẩn bị, không phải xác nhận đã triển khai thành công.
+
+| Thành phần   | Thiết lập cần có                                                                                               |
+| ------------ | -------------------------------------------------------------------------------------------------------------- |
+| Frontend     | Root `client`, cài theo lockfile, build `npm run build`, output `dist`                                         |
+| Backend      | Root `server`, cài theo lockfile, start `npm start`, Node.js 24                                                |
+| Env frontend | `VITE_API_URL=https://<backend-host>/api`, rồi build lại                                                       |
+| Env backend  | `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN=https://<frontend-host>`; sử dụng cổng dịch vụ cung cấp qua `PORT` |
+| MongoDB      | Cho phép kết nối từ môi trường backend, cấp đúng quyền database                                                |
+| Router SPA   | Cấu hình hosting trả `index.html` cho đường dẫn frontend như `/student/profile` khi truy cập trực tiếp/F5      |
+
+
+## 13.tài liệu
+
+Tài liệu trong repository:
+
+- [Auth, tài khoản và quy ước JWT](docs/api/auth-users.md).
+- [Hồ sơ sinh viên/doanh nghiệp, avatar và tình huống Thunder Client](docs/api/profiles.md).
+- [Dependency và script frontend](client/package.json).
+- [Dependency và script backend](server/package.json).
+
+Khi thay đổi route, schema, biến môi trường hoặc trạng thái chức năng, cập nhật README và tài liệu API trong cùng pull request để các thành viên chạy đúng phiên bản source.
