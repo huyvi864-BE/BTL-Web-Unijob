@@ -82,12 +82,13 @@ const useJobStore = create((set, get) => ({
   },
 
   fetchMyJobs: async () => {
-    set({ isLoading: true, error: null });
+    set({ myJobs: [], isLoading: true, error: null });
     try {
       const res = await api.get('/jobs/employer/me');
       set({ myJobs: res.data.data, isLoading: false });
     } catch (err) {
       set({
+        myJobs: [],
         error: extractErrorMessage(err, 'Không thể tải danh sách tin đã đăng'),
         isLoading: false,
       });

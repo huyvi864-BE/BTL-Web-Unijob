@@ -88,10 +88,18 @@ export const updateJob = async (req, res, next) => {
       return res.status(403).json({ success: false, message: 'Bạn không có quyền sửa tin này' });
     }
 
-    const updatedJob = await Job.findByIdAndUpdate(req.params.id, req.body, {
+    const updateData = { ...req.body };
+    delete updateData.employer;
+    delete updateData._id;
+
+    const updatedJob = await Job.findByIdAndUpdate(req.params.id, updateData, {
       new: true,
       runValidators: true,
     });
+
+    if (!updatedJob) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy tin tuyển dụng' });
+    }
 
     res.status(200).json({
       success: true,
