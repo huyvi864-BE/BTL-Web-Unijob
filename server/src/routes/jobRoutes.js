@@ -14,6 +14,8 @@ const router = express.Router();
 
 router.get('/', getAllJobs);
 router.get('/employer/me', requireAuth, authorizeRoles('employer'), getMyJobs);
+import { getJobApplications } from '../controllers/applicationController.js';
+router.get('/:jobId/applications', requireAuth, authorizeRoles('employer'), getJobApplications,);
 router.get('/:id', getJobById);
 router.post('/', requireAuth, authorizeRoles('employer'), validateJobInput, createJob);
 router.put('/:id', requireAuth, authorizeRoles('employer'), validateJobInput, updateJob);

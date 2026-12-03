@@ -173,6 +173,12 @@ const EmployerJobDashboard = () => {
                       <td className="py-4 px-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-2">
                           <Link
+                            to={`/employer/jobs/${job._id}/applicants`}
+                            className="px-2.5 py-1.5 text-xs font-medium text-violet-700 bg-violet-50 border border-violet-200 rounded-md hover:bg-violet-100 transition-colors"
+                          >
+                            Ứng viên
+                          </Link>
+                          <Link
                             to={`/jobs/${job._id}`}
                             className="px-2.5 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
                           >

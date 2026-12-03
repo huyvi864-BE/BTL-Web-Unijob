@@ -1,8 +1,20 @@
+import { useEffect, useMemo } from 'react';
+import { Link, useParams } from 'react-router';
+import { toast } from 'sonner';
+import useApplicationStore from '../../store/applicationStore.js';
+
+const LABELS = { pending: 'Chờ duyệt', reviewing: 'Đang xem xét', accepted: 'Đã chấp nhận', rejected: 'Từ chối' };
+const badge = { pending: 'bg-amber-50 text-amber-800', reviewing: 'bg-blue-50 text-blue-800', accepted: 'bg-emerald-50 text-emerald-800', rejected: 'bg-rose-50 text-rose-800' };
+
 export default function ApplicantReviewPage() {
-  return (
-    <section>
-      <h1 className="text-2xl font-semibold">Duyệt ứng viên</h1>
-      <p className="mt-2 text-slate-600">Trang đang được phát triển.</p>
-    </section>
-  );
+  const { jobId } = useParams();
+  const { applicants, isLoading, error, fetchApplicants, updateApplicationStatus } = useApplicationStore();
+  useEffect(() => { fetchApplicants(jobId); }, [jobId, fetchApplicants]);
+  const stats = useMemo(() => applicants.reduce((result, item) => { result[item.status] = (result[item.status] || 0) + 1; return result; }, {}), [applicants]);
+  const job = applicants[0]?.job;
+  async function changeStatus(application, status) {
+    const result = await updateApplicationStatus(application._id, status);
+    if (result.success) toast.success(`Đã cập nhật: ${LABELS[status]}.`); else toast.error(result.message);
+  }
+  return <section className="mx-auto max-w-6xl px-4 py-8"><Link to="/employer/jobs" className="text-sm font-medium text-blue-700">← Quản lý tin tuyển dụng</Link><div className="mt-4"><p className="text-sm font-medium text-blue-700">QUẢN LÝ TUYỂN DỤNG</p><h1 className="mt-1 text-2xl font-bold text-slate-900">Duyệt ứng viên</h1><p className="mt-2 text-sm text-slate-600">{job?.title || 'Danh sách hồ sơ ứng tuyển'}{job?.companyName ? ` · ${job.companyName}` : ''}</p></div><div className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">{[['Tổng ứng viên', applicants.length], ['Chờ duyệt', stats.pending || 0], ['Đang xem xét', stats.reviewing || 0], ['Đã xử lý', (stats.accepted || 0) + (stats.rejected || 0)]].map(([label,count]) => <div key={label} className="rounded-xl border border-slate-200 bg-white p-4"><span className="text-sm text-slate-500">{label}</span><strong className="mt-1 block text-2xl">{count}</strong></div>)}</div>{error && <div role="alert" className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</div>}{isLoading ? <p className="rounded-xl bg-white p-8 text-center text-slate-500">Đang tải ứng viên…</p> : applicants.length === 0 ? <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-slate-600">Chưa có ứng viên cho tin tuyển dụng này.</div> : <div className="space-y-4">{applicants.map((application) => { const profile = application.studentProfile || {}; return <article key={application._id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start"><div><h2 className="text-lg font-semibold text-slate-900">{application.applicantName}</h2><p className="mt-1 text-sm text-slate-600"><a href={`mailto:${application.applicantEmail}`} className="text-blue-700">{application.applicantEmail}</a>{application.applicantPhone ? ` · ${application.applicantPhone}` : ''}</p><p className="mt-1 text-sm text-slate-600">{[profile.university || application.university, profile.major || application.major].filter(Boolean).join(' · ') || 'Chưa cập nhật trường/ngành học'}</p><p className="mt-2 text-xs text-slate-500">Ứng tuyển {new Date(application.createdAt).toLocaleDateString('vi-VN')}</p></div><span className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${badge[application.status]}`}>{LABELS[application.status]}</span></div>{application.coverLetter && <div className="mt-4 rounded-lg bg-slate-50 p-4"><h3 className="text-sm font-semibold text-slate-800">Thư giới thiệu</h3><p className="mt-1 whitespace-pre-wrap text-sm text-slate-600">{application.coverLetter}</p></div>}<div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4"><a href={application.cvUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50">Mở CV ({application.cvOriginalName})</a>{application.status === 'pending' && <button type="button" onClick={() => changeStatus(application, 'reviewing')} className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white">Đang xem xét</button>}{application.status === 'reviewing' && <><button type="button" onClick={() => changeStatus(application, 'accepted')} className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white">Chấp nhận</button><button type="button" onClick={() => changeStatus(application, 'rejected')} className="rounded-lg bg-rose-600 px-3 py-2 text-sm font-semibold text-white">Từ chối</button></>}</div></article>; })}</div>}</section>;
 }

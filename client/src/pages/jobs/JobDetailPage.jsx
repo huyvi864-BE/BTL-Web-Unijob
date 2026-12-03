@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router';
 import useJobStore from '../../store/jobStore';
+import useApplicationStore from '../../store/applicationStore.js';
+import { useAuth } from '../../context/useAuth.js';
+import ApplyJobModal from '../../components/applications/ApplyJobModal.jsx';
+
 
 const JOB_TYPE_STYLES = {
   'Part-time': 'bg-blue-50 text-blue-700 border-blue-200',
@@ -11,7 +15,15 @@ const JOB_TYPE_STYLES = {
 const JobDetailPage = () => {
   const { id } = useParams();
   const { currentJob, isLoading, error, fetchJobById } = useJobStore();
-  const [appliedNotice, setAppliedNotice] = useState(false);
+  const { user } = useAuth();
+  const { applications, fetchMyApplications } = useApplicationStore();
+  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (user?.role === 'student') {
+      fetchMyApplications();
+    }
+  }, [user?.id, user?.role, fetchMyApplications]);
 
   useEffect(() => {
     if (id) {
@@ -55,7 +67,16 @@ const JobDetailPage = () => {
   const badgeStyle =
     JOB_TYPE_STYLES[currentJob.jobType] || 'bg-gray-100 text-gray-700 border-gray-200';
 
-  const isClosed = currentJob.status === 'closed';
+  const isExpired =
+    currentJob.deadline &&
+    new Date(currentJob.deadline).getTime() < Date.now();
+
+  const isClosed = currentJob.status === 'closed' || isExpired;
+
+  const hasApplied = applications.some(
+    (application) =>
+      (application.job?._id || application.job) === currentJob._id,
+  );
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
@@ -161,23 +182,55 @@ const JobDetailPage = () => {
               </li>
             </ul>
 
-            <button
-              type="button"
-              disabled={isClosed}
-              onClick={() => setAppliedNotice(true)}
-              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
-            >
-              {isClosed ? 'Tin đã ngừng nhận hồ sơ' : 'Ứng tuyển ngay'}
-            </button>
-
-            {appliedNotice && !isClosed && (
-              <div className="mt-3 p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-800">
-                Chức năng nộp hồ sơ trực tuyến đang được hoàn thiện
-              </div>
+            {user?.role === 'student' ? (
+              hasApplied ? (
+                <>
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full cursor-not-allowed rounded-lg bg-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-600"
+                  >
+                    Đã ứng tuyển
+                  </button>
+                  <Link
+                    to="/student/applications"
+                    className="mt-3 block text-center text-sm font-medium text-blue-700 hover:underline"
+                  >
+                    Xem đơn ứng tuyển của tôi
+                  </Link>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  disabled={isClosed}
+                  onClick={() => setIsApplyModalOpen(true)}
+                  className="w-full cursor-pointer rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+                >
+                  {isClosed ? 'Tin đã ngừng nhận hồ sơ' : 'Ứng tuyển ngay'}
+                </button>
+              )
+            ) : !user ? (
+              <Link
+                to="/login"
+                className="block w-full rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-700"
+              >
+                Đăng nhập để ứng tuyển
+              </Link>
+            ) : (
+              <p className="rounded-lg bg-gray-50 p-3 text-sm text-gray-600">
+                Tài khoản nhà tuyển dụng không thể ứng tuyển.
+              </p>
             )}
           </div>
         </div>
       </div>
+            {isApplyModalOpen && (
+        <ApplyJobModal
+          job={currentJob}
+          onClose={() => setIsApplyModalOpen(false)}
+          onApplied={fetchMyApplications}
+        />
+      )}
     </div>
   );
 };
