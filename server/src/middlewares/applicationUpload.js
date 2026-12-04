@@ -35,7 +35,7 @@ function parseMultipart(buffer, boundary) {
     const data = buffer.subarray(contentStart, end);
 
     if (filename !== undefined) {
-      if (fieldName !== 'cv' || file) throw new HttpError(400, 'INVALID_FILE', 'Chỉ được tải lên một file CV.');
+      if (fieldName !== 'file' || file) throw new HttpError(400, 'INVALID_FILE', 'Chỉ được tải lên một file CV.');
       file = { originalName: path.basename(filename).slice(0, 180), buffer: data };
     } else {
       fields[fieldName] = data.toString('utf8');

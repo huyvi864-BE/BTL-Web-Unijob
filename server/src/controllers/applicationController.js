@@ -9,17 +9,37 @@ const statusValues = new Set(['pending', 'reviewing', 'accepted', 'rejected']);
 const publicOrigin = (req) => `${req.protocol}://${req.get('host')}`;
 
 export async function createApplication(req, res) {
-  const jobId = req.body.jobId;
-  if (!mongoose.isObjectIdOrHexString(jobId)) throw new HttpError(400, 'INVALID_JOB', 'Tin tuyển dụng không hợp lệ.');
-  const job = await Job.findById(jobId);
-  if (!job) throw new HttpError(404, 'JOB_NOT_FOUND', 'Không tìm thấy tin tuyển dụng.');
-  if (job.status !== 'active') throw new HttpError(400, 'JOB_CLOSED', 'Tin tuyển dụng đã đóng.');
-  if (job.deadline && new Date(job.deadline).getTime() < Date.now()) throw new HttpError(400, 'JOB_EXPIRED', 'Đã hết hạn ứng tuyển.');
+  const upload = req.applicationUpload;
+  let applicationCreated = false;
 
-  const existing = await Application.exists({ job: job._id, applicant: req.user.id });
-  if (existing) throw new HttpError(409, 'ALREADY_APPLIED', 'Bạn đã ứng tuyển công việc này.');
-  const profile = await StudentProfile.findOne({ user: req.user.id }).lean();
   try {
+    const jobId = req.body.jobId;
+
+    if (!mongoose.isObjectIdOrHexString(jobId)) {
+      throw new HttpError(400, 'INVALID_JOB', 'Tin tuyển dụng không hợp lệ.');
+    }
+
+    const job = await Job.findById(jobId);
+    if (!job) {
+      throw new HttpError(404, 'JOB_NOT_FOUND', 'Không tìm thấy tin tuyển dụng.');
+    }
+    if (job.status !== 'active') {
+      throw new HttpError(400, 'JOB_CLOSED', 'Tin tuyển dụng đã đóng.');
+    }
+    if (job.deadline && new Date(job.deadline).getTime() < Date.now()) {
+      throw new HttpError(400, 'JOB_EXPIRED', 'Đã hết hạn ứng tuyển.');
+    }
+
+    const existing = await Application.exists({
+      job: job._id,
+      applicant: req.user.id,
+    });
+    if (existing) {
+      throw new HttpError(409, 'ALREADY_APPLIED', 'Bạn đã ứng tuyển công việc này.');
+    }
+
+    const profile = await StudentProfile.findOne({ user: req.user.id }).lean();
+
     const application = await Application.create({
       job: job._id,
       applicant: req.user.id,
@@ -28,12 +48,24 @@ export async function createApplication(req, res) {
       applicantPhone: req.user.phone || '',
       university: profile?.university || '',
       major: profile?.major || '',
-      ...req.applicationUpload,
+      ...upload,
     });
+
+    applicationCreated = true;
     res.status(201).json({ success: true, data: application });
   } catch (error) {
-    await removeApplicationUpload(req.applicationUpload?.cvUrl);
-    if (error.code === 11000) throw new HttpError(409, 'ALREADY_APPLIED', 'Bạn đã ứng tuyển công việc này.');
+    if (!applicationCreated && upload?.cvUrl) {
+      try {
+        await removeApplicationUpload(upload.cvUrl);
+      } catch (cleanupError) {
+        console.error('Không thể xóa CV upload tạm:', cleanupError.message);
+      }
+    }
+
+    if (error.code === 11000) {
+      throw new HttpError(409, 'ALREADY_APPLIED', 'Bạn đã ứng tuyển công việc này.');
+    }
+
     throw error;
   }
 }

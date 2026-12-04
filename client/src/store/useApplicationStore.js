@@ -35,7 +35,7 @@ export const useApplicationStore = create((set, get) => ({
       if (cvFile) {
         payload = new FormData();
         payload.append('jobId', jobId);
-        payload.append('cvFile', cvFile);
+        payload.append('file', cvFile);
         if (cvUrl) payload.append('cvUrl', cvUrl);
         if (coverLetter) payload.append('coverLetter', coverLetter);
       } else {

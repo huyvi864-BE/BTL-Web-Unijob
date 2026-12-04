@@ -6,9 +6,17 @@ const messageFrom = (error, fallback) => error.response?.data?.error?.message ||
 const useApplicationStore = create((set) => ({
   applications: [], applicants: [], isLoading: false, error: null,
   fetchMyApplications: async () => {
-    set({ isLoading: true, error: null });
-    try { const response = await api.get('/applications/me'); set({ applications: response.data.data, isLoading: false }); }
-    catch (error) { set({ error: messageFrom(error, 'Không thể tải danh sách đơn ứng tuyển.'), isLoading: false }); }
+    set({ applications: [], isLoading: true, error: null });
+    try {
+      const response = await api.get('/applications/me');
+      set({ applications: response.data.data || [], isLoading: false });
+    } catch (error) {
+      set({
+        applications: [],
+        error: messageFrom(error, 'Không thể tải danh sách đơn ứng tuyển.'),
+        isLoading: false,
+      });
+    }
   },
   withdrawApplication: async (id) => {
     try { await api.delete(`/applications/${id}`); set((state) => ({ applications: state.applications.filter((application) => application._id !== id) })); return { success: true }; }
