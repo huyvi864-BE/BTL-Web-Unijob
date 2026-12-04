@@ -413,6 +413,8 @@ Trước khi mở pull request, kiểm tra:
 
 ## 11. Chuẩn bị triển khai
 
+Hướng dẫn theo đúng cấu hình UniJob: [Deploy Vercel và Render](docs/deploy.md).
+
 Hướng dự kiến: frontend trên Vercel, backend trên Render, dữ liệu trên MongoDB Atlas. Repository chưa có URL triển khai được ghi nhận trong README; cấu hình dưới đây là các giá trị cần chuẩn bị, không phải xác nhận đã triển khai thành công.
 
 | Thành phần   | Thiết lập cần có                                                                                               |
