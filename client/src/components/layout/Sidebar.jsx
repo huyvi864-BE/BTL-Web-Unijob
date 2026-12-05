@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router";
+import { Link, NavLink, matchPath, useLocation, useNavigate } from "react-router";
 import {
   Bell,
   Bookmark,
@@ -29,6 +29,13 @@ export default function Sidebar({
 }) {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
+  const reviewingApplicants = [
+    "/employer/applicants",
+    "/employer/applicants/:jobId",
+    "/employer/jobs/:jobId/applicants",
+  ].some((path) =>
+    matchPath({ path, end: true }, pathname),
+  );
   const navigate = useNavigate();
   const helpRef = useRef(null);
   const expandButtonRef = useRef(null);
@@ -53,7 +60,11 @@ export default function Sidebar({
       },
     );
     if (employer) items.push(
-      { label: "Duyệt ứng viên", icon: UsersRound },
+      {
+        to: reviewingApplicants ? pathname : "/employer/applicants",
+        label: "Duyệt ứng viên",
+        icon: UsersRound,
+      },
     );
     items.push(
       { label: "Thông báo", icon: Bell, sectionStart: true },
@@ -169,7 +180,9 @@ export default function Sidebar({
           to ? (
             <NavLink
               key={label}
-              end={to === "/" || to.endsWith("/profile")}
+              end={
+                to === "/" || to.endsWith("/profile") || to === "/employer/jobs"
+              }
               to={to}
               title={label}
               aria-label={label}
@@ -177,7 +190,8 @@ export default function Sidebar({
               className={({ isActive }) =>
                 [
                   shell.navItem,
-                  isActive || (to === "/" && pathname.startsWith("/jobs/"))
+                  isActive
+                  || (to === "/" && pathname.startsWith("/jobs/"))
                     ? shell.active
                     : "",
                 ].join(" ")
