@@ -1,6 +1,12 @@
 # Deploy UniJob: Vercel + Render + MongoDB Atlas
 
-Frontend và backend dùng chung repository, nhưng được tạo thành hai dịch vụ riêng. Nhánh triển khai hiện tại là `deploy`, được tạo từ `main` mới nhất đã gộp TV3. Commit và push chỉ thực hiện sau khi trưởng nhóm cung cấp lời commit. Bản chuẩn bị này chưa tạo dịch vụ hay URL online.
+Frontend và backend dùng chung repository, triển khai thành hai dịch vụ riêng từ nhánh `deploy`.
+
+- Website: [unijob-demo.vercel.app](https://unijob-demo.vercel.app).
+- Backend: [unijob-api.onrender.com](https://unijob-api.onrender.com).
+- Health check: [GET /api/health](https://unijob-api.onrender.com/api/health).
+
+Bản `a022460` đã triển khai ngày 05/12/2026, đạt 17/17 kiểm tra online chỉ đọc về route SPA, asset, API health, CORS, truy cập không có token và chuyển hướng domain cũ. Các kiểm tra này chưa bao gồm toàn bộ luồng đăng nhập thành công, ghi dữ liệu và nộp CV. Commit, push và gộp pull request do trưởng nhóm quyết định.
 
 ## 1. Phạm vi bản hiện tại
 
@@ -41,14 +47,14 @@ Có thể tạo **Blueprint** từ `render.yaml`, hoặc **New → Web Service**
 | `NODE_ENV` | `production` |
 | `MONGODB_URI` | Chuỗi Atlas chứa tên database UniJob |
 | `JWT_SECRET` | Giá trị ngẫu nhiên mới, ít nhất 32 ký tự; Blueprint tự sinh |
-| `CLIENT_ORIGIN` | `https://<ten-frontend>.vercel.app`, không thêm `/` cuối |
+| `CLIENT_ORIGIN` | `https://unijob-demo.vercel.app`, không thêm `/` cuối |
 | `TRUST_PROXY_HOPS` | `1` cho một reverse proxy phía trước API; cần xác nhận theo môi trường thực tế |
 
 Render cung cấp `PORT`; server đã lắng nghe `0.0.0.0`. Tên biến CORS của dự án là **`CLIENT_ORIGIN`**, không phải `CLIENT_URL`.
 
 Nếu chưa biết domain frontend, tạo project Vercel để lấy domain, điền vào Render rồi hoàn tất deploy frontend. Sau khi có URL chính thức, cập nhật CORS và redeploy backend. Chỉ origin được cấu hình mới đọc được phản hồi API từ trình duyệt; CORS không thay thế JWT.
 
-Mở `https://<ten-api>.onrender.com/api/health`. Khi database kết nối, kết quả phải là HTTP `200`, `status: "ok"`, `database: "connected"`. Mất kết nối database trả `503`.
+Mở `https://unijob-api.onrender.com/api/health`. Khi database kết nối, kết quả phải là HTTP `200`, `status: "ok"`, `database: "connected"`. Mất kết nối database trả `503`.
 
 Rate limit dùng IP do Express xác định. Không đặt `trust proxy=true` hoặc tin mọi header do client gửi. Sau deploy, kiểm tra request đăng nhập từ hai mạng khác nhau để xác nhận giới hạn được tách theo IP; nếu có thêm proxy/CDN, cấu hình số hop phù hợp.
 
@@ -65,7 +71,7 @@ Tạo **Add New → Project**, import cùng repository:
 | Install Command | `npm ci` |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
-| Environment Variable | `VITE_API_URL=https://<ten-api>.onrender.com/api` |
+| Environment Variable | `VITE_API_URL=https://unijob-api.onrender.com/api` |
 
 `VITE_API_URL` cần có `/api` và dùng HTTPS. Đây là URL công khai, không chứa mật khẩu. Không đưa `MONGODB_URI` hoặc `JWT_SECRET` vào biến có tiền tố `VITE_`.
 
@@ -88,7 +94,16 @@ Dùng tài khoản và database demo/test riêng để chạy các request ghi.
 
 Kết quả test local không thay thế kiểm tra online. Cần xác nhận CORS, IP proxy, domain thật và kết nối Atlas sau deploy.
 
-## 6. Khôi phục khi triển khai lỗi
+## 6. Chuyển nguồn triển khai sang main
+
+1. Commit/push thay đổi trên `deploy`, mở PR `deploy` → `main`; trưởng nhóm review và merge.
+2. Đổi `branch` trong `render.yaml` sang `main` trong thay đổi được duyệt; nếu chưa đổi trong PR hiện tại, cập nhật bằng PR tiếp theo. Thay file này không tự đổi dịch vụ Render hiện đang được quản lý thủ công.
+3. Trên Vercel, đổi Production Branch từ `deploy` sang `main`; trên Render, đổi Branch sang `main`, giữ Auto Deploy tắt nếu tiếp tục phát hành thủ công.
+4. Triển khai lại hai dịch vụ từ commit đã duyệt trên `main`, rồi kiểm tra health, CORS, route SPA và các luồng nghiệp vụ chính.
+
+Push lên `deploy` không tự gộp vào `main`. Trước khi đổi cấu hình trên hosting, bản đang chạy vẫn lấy nguồn từ `deploy`.
+
+## 7. Khôi phục khi triển khai lỗi
 
 Ghi lại commit đã deploy thành công. Nếu mất đăng nhập, lỗi CORS hoặc dữ liệu hồ sơ không đọc/lưu được, rollback về bản deploy trước bằng dashboard của từng dịch vụ và kiểm tra lại biến môi trường. Không reset/force-push `main`, không xóa database để sửa lỗi deploy.
 
