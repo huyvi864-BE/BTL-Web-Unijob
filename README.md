@@ -16,10 +16,8 @@ Repository: [huyvi864-BE/BTL-Web-Unijob](https://github.com/huyvi864-BE/BTL-Web-
 - [7. API và dữ liệu](#7-api-và-dữ-liệu)
 - [8. Kiểm tra bằng Thunder Client](#8-kiểm-tra-bằng-thunder-client)
 - [9. Kiểm tra giao diện và bản build](#9-kiểm-tra-giao-diện-và-bản-build)
-- [10. Quy trình Git cho nhóm](#10-quy-trình-git-cho-nhóm)
-- [11. Chuẩn bị triển khai](#11-chuẩn-bị-triển-khai)
-- [12. Lỗi thường gặp](#12-lỗi-thường-gặp)
-- [13. Hạng mục tiếp theo và tài liệu](#13-hạng-mục-tiếp-theo-và-tài-liệu)
+- [10. Deploy](#10-deploy)
+- [11. Tài liệu](#11-tài-liệu)
 
 ## 1. Chức năng và phân công
 
@@ -411,21 +409,56 @@ Trước khi mở pull request, kiểm tra:
 
 
 
-## 11. Chuẩn bị triển khai
+## 10. Deploy
 
-Hướng dự kiến: frontend trên Vercel, backend trên Render, dữ liệu trên MongoDB Atlas. Repository chưa có URL triển khai được ghi nhận trong README; cấu hình dưới đây là các giá trị cần chuẩn bị, không phải xác nhận đã triển khai thành công.
+UniJob chạy theo mô hình **React trên Vercel → Express trên Render → MongoDB Atlas**. Hai dịch vụ hiện triển khai từ nhánh `deploy`.
 
-| Thành phần   | Thiết lập cần có                                                                                               |
-| ------------ | -------------------------------------------------------------------------------------------------------------- |
-| Frontend     | Root `client`, cài theo lockfile, build `npm run build`, output `dist`                                         |
-| Backend      | Root `server`, cài theo lockfile, start `npm start`, Node.js 24                                                |
-| Env frontend | `VITE_API_URL=https://<backend-host>/api`, rồi build lại                                                       |
-| Env backend  | `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN=https://<frontend-host>`; sử dụng cổng dịch vụ cung cấp qua `PORT` |
-| MongoDB      | Cho phép kết nối từ môi trường backend, cấp đúng quyền database                                                |
-| Router SPA   | Cấu hình hosting trả `index.html` cho đường dẫn frontend như `/student/profile` khi truy cập trực tiếp/F5      |
+### 10.1. Địa chỉ truy cập
 
+- Website: [unijob-demo.vercel.app](https://unijob-demo.vercel.app).
+- Backend: [unijob-api.onrender.com](https://unijob-api.onrender.com).
+- Health check: [GET /api/health](https://unijob-api.onrender.com/api/health). Kết quả khi database hoạt động: HTTP `200`, `status: "ok"`, `database: "connected"`.
 
-## 13.tài liệu
+### 10.2. Cấu hình hosting
+
+| Thiết lập | Vercel — frontend | Render — backend |
+| --- | --- | --- |
+| Nhánh triển khai | `deploy` | `deploy` |
+| Root Directory | `client` | `server` |
+| Node.js | `24.x` | `24` |
+| Install / Build | `npm ci` → `npm run build` | `npm ci` |
+| Output / Start | `dist` | `npm start` → `node src/server.js` |
+| Cập nhật bản chạy | Theo Production Branch | Manual Deploy; Auto Deploy đang tắt |
+
+`client/vercel.json` cấu hình Vite và SPA rewrite để truy cập trực tiếp/F5 các route frontend. `render.yaml` lưu cấu hình dịch vụ backend; `PORT` do Render cấp.
+
+### 10.3. Biến môi trường
+
+| Nơi khai báo | Biến | Giá trị |
+| --- | --- | --- |
+| Vercel | `VITE_API_URL` | `https://unijob-api.onrender.com/api` |
+| Render | `CLIENT_ORIGIN` | `https://unijob-demo.vercel.app` |
+| Render | `MONGODB_URI` | Chuỗi kết nối MongoDB Atlas |
+| Render | `JWT_SECRET` | Giá trị ngẫu nhiên riêng cho môi trường deploy, ít nhất 32 ký tự |
+| Render | `NODE_ENV` | `production` |
+| Render | `NODE_VERSION` | `24` |
+| Render | `TRUST_PROXY_HOPS` | `1` |
+
+Khai báo giá trị thật trong Environment Variables của hosting. File `.env` trên máy giữ cấu hình `localhost` để chạy local; không commit `.env`, mật khẩu database hoặc JWT secret.
+
+Khi đổi domain frontend, cập nhật `CLIENT_ORIGIN` trên Render rồi redeploy backend. Khi đổi `VITE_API_URL`, build/redeploy frontend để áp dụng giá trị mới.
+
+### 10.4. Cập nhật và gộp vào main
+
+1. Commit/push thay đổi lên `deploy`, mở pull request **`deploy` → `main`** và chờ trưởng nhóm review/merge.
+2. Khi thống nhất dùng `main` làm nhánh phát hành, đổi Production Branch trên Vercel, Branch trên Render và `branch` trong `render.yaml` sang `main`.
+3. Triển khai lại hai dịch vụ từ commit đã được duyệt; kiểm tra health, CORS, đăng nhập, hồ sơ và tin tuyển dụng.
+
+Render Free có thời gian khởi động lại sau khi không có truy cập. Trước buổi demo, mở health check và đợi `database: "connected"`. Luồng nộp CV của TV3 còn cần hoàn thiện kiểm thử tích hợp.
+
+Hướng dẫn cấu hình, kiểm tra và rollback: [Deploy Vercel và Render](docs/deploy.md).
+
+## 11. Tài liệu
 
 Tài liệu trong repository:
 

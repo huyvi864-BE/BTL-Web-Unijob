@@ -12,7 +12,7 @@ function readStoredToken() {
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
-  timeout: 10000,
+  timeout: import.meta.env.PROD ? 90000 : 10000,
 });
 
 let accessToken = readStoredToken();
