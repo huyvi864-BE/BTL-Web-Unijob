@@ -10,8 +10,6 @@ const pages = [
   { path: "/student/profile", items: [home, { label: "Hồ sơ sinh viên" }] },
   { path: "/student/applications", items: [home, { label: "Việc làm đã ứng tuyển" }] },
   { path: "/employer/profile", items: [home, { label: "Hồ sơ doanh nghiệp" }] },
-  { path: "/employer/applicants", items: [home, { label: "Duyệt ứng viên" }] },
-  { path: "/employer/applicants/:jobId", items: [home, { label: "Duyệt ứng viên" }] },
   {
     path: "/employer/jobs",
     items: [home, { label: "Quản lý tin tuyển dụng" }],
