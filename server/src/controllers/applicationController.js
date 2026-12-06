@@ -13,7 +13,7 @@ export async function createApplication(req, res) {
   let applicationCreated = false;
 
   try {
-    const jobId = req.body.jobId;
+    const jobId = req.body?.jobId;
 
     if (!mongoose.isObjectIdOrHexString(jobId)) {
       throw new HttpError(400, 'INVALID_JOB', 'Tin tuyển dụng không hợp lệ.');

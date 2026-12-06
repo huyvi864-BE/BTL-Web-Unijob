@@ -79,6 +79,11 @@ export async function receiveApplicationUpload(req, _res, next) {
     const coverLetter = (fields.coverLetter || '').trim();
     if (coverLetter.length > 3000) throw new HttpError(400, 'COVER_LETTER_TOO_LONG', 'Thư giới thiệu không được vượt quá 3000 ký tự.');
 
+    req.body = {
+    jobId: fields.jobId,
+     coverLetter,
+    };
+
     await mkdir(uploadDirectory, { recursive: true });
     const storedName = `${randomUUID()}${path.extname(file.originalName).toLowerCase()}`;
     await writeFile(path.join(uploadDirectory, storedName), file.buffer, { flag: 'wx', mode: 0o640 });
