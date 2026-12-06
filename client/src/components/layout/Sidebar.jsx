@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link, NavLink, matchPath, useLocation, useNavigate } from "react-router";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import {
   Bell,
   Bookmark,
@@ -13,7 +13,6 @@ import {
   PanelLeftOpen,
   Search,
   UserRound,
-  UsersRound,
   X,
 } from "lucide-react";
 import { useAuth } from "../../context/useAuth.js";
@@ -29,13 +28,6 @@ export default function Sidebar({
 }) {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
-  const reviewingApplicants = [
-    "/employer/applicants",
-    "/employer/applicants/:jobId",
-    "/employer/jobs/:jobId/applicants",
-  ].some((path) =>
-    matchPath({ path, end: true }, pathname),
-  );
   const navigate = useNavigate();
   const helpRef = useRef(null);
   const expandButtonRef = useRef(null);
@@ -57,13 +49,6 @@ export default function Sidebar({
         to: student ? "/student/applications" : "/employer/jobs",
         label: student ? "Việc làm đã ứng tuyển" : "Tin tuyển dụng",
         icon: student ? FileText : BriefcaseBusiness,
-      },
-    );
-    if (employer) items.push(
-      {
-        to: reviewingApplicants ? pathname : "/employer/applicants",
-        label: "Duyệt ứng viên",
-        icon: UsersRound,
       },
     );
     items.push(
@@ -180,9 +165,7 @@ export default function Sidebar({
           to ? (
             <NavLink
               key={label}
-              end={
-                to === "/" || to.endsWith("/profile") || to === "/employer/jobs"
-              }
+              end={to === "/" || to.endsWith("/profile")}
               to={to}
               title={label}
               aria-label={label}

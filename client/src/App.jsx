@@ -2,7 +2,6 @@ import { Route, Routes } from "react-router";
 
 import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
 import AppLayout, { SiteLayout } from "./components/layout/AppLayout.jsx";
-import ApplicantsLayout from "./components/layout/ApplicantsLayout.jsx";
 import HomePage from "./pages/home/HomePage.jsx";
 
 import LoginPage from "./pages/auth/LoginPage.jsx";
@@ -39,10 +38,6 @@ export default function App() {
           <Route path="/employer/profile" element={<ProfilePage role="employer" />} />
 
           <Route path="/employer/jobs" element={<EmployerJobDashboard />} />
-
-          <Route path="/employer/applicants" element={<ApplicantsLayout />}>
-            <Route path=":jobId" element={<ApplicantReviewPage />} />
-          </Route>
 
           <Route
             path="/employer/jobs/:jobId/applicants"
